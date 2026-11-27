@@ -145,7 +145,7 @@ function Cells({
   } = useI18n();
   return <div className={'cells ' + (small ? 'small' : '')} aria-label={translateUI("Illustration of normal and sickle-shaped red blood cells")}><div className="orbital o1" /><div className="orbital o2" />{translateUI(Array.from({
       length: 8
-    }, (_, i) => <span key={i} className={'blood-cell cell-' + i + (i === 2 || i === 6 ? ' sickle' : '')} />))}<div className="cell-caption"><span className="live-dot" />{translateUI(" HUMAN BIOLOGY, BETTER UNDERSTOOD")}</div><div className="floating-label"><span className="tiny-red" />{translateUI(" Red blood cell ")}<span>{translateUI("O₂")}</span></div></div>;
+    }, (_, i) => <span key={i} className={'blood-cell cell-' + i + (i === 2 || i === 6 ? ' sickle' : '')} />))}<div className="cell-caption"><span className="live-dot" />{translateUI(" HUMAN BIOLOGY, BETTER UNDERSTOOD")}</div></div>;
 }
 function Landing() {
   const {
