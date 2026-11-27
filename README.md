@@ -19,10 +19,12 @@ Each login uses equal desktop split panels: a dark role-specific preview on the 
 | Role | Login page | Demo identity | Available tools |
 | --- | --- | --- | --- |
 | ASHA worker | `/#/login/asha` | `asha@manyam.demo` | Registration, screening, monitoring, village map and camps |
-| Doctor | `/#/login/doctor` | `doctor@manyam.demo` | Registration, screening, analysis, reports, monitoring and village map |
+| Doctor | `/#/login/doctor` | `doctor@manyam.demo` | Screening, analysis, reports, monitoring and village map |
 | Laboratory technician | `/#/login/lab` | `lab@manyam.demo` | Analysis studio and laboratory reports |
 | Patient | `/#/login/patient` | `MS-2041` | Personal demo report and care overview |
-| Administrator | `/#/login/admin` | `admin@manyam.demo` | All demonstration modules and programme overview |
+| Administrator | `/#/login/admin` | `admin@manyam.demo` | Programme oversight and demonstration modules except patient registration |
+
+Workspace Patient Registration is exclusive to ASHA workers. Its dashboard action, sidebar entry and related workspace links are hidden for other roles, and direct visits to `/#/registration` show an access message. The separate public kiosk demonstration retains its assisted registration workflow.
 
 All roles can access education, genetics, emergency information and their session settings. Education, genetics and emergency information are also accessible without signing in. Workspace URLs require a demo session, and unavailable pages show an access message. Sessions survive a reload in the same tab, expire after the selected duration and clear on sign-out. Patient views receive only the matching synthetic record.
 

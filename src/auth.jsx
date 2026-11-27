@@ -35,7 +35,7 @@ export const roles = [{
   initials: 'DK',
   title: 'A clearer picture. More connected care.',
   description: 'Review laboratory records, explore simulated cell analysis and coordinate the next step in patient care.',
-  paths: [...common, '/registration', '/screening', '/analysis', '/reports', '/monitoring', '/map'],
+  paths: [...common, '/screening', '/analysis', '/reports', '/monitoring', '/map'],
   stats: [['12', 'Records to review'], ['48', 'Lab confirmations pending'], ['8', 'Appointments today']],
   actions: [['Review laboratory reports', 'Open demonstration results and interpretations.', '/reports'], ['Open the analysis studio', 'Explore a clearly labelled analysis simulation.', '/analysis'], ['Review patient journeys', 'Coordinate follow-ups and referrals.', '/monitoring']]
 }, {
@@ -81,7 +81,7 @@ export const roles = [{
   initials: 'AD',
   title: 'Connect teams. Strengthen community care.',
   description: 'Review programme activity, coordinate outreach and oversee the demonstration workspace.',
-  paths: [...common, '/registration', '/screening', '/analysis', '/reports', '/monitoring', '/map', '/camps'],
+  paths: [...common, '/screening', '/analysis', '/reports', '/monitoring', '/map', '/camps'],
   stats: [['2,840', 'Screenings completed'], ['24', 'Villages connected'], ['12', 'Healthcare teams']],
   actions: [['Community overview', 'Explore synthetic programme trends and activity.', '/dashboard'], ['Coordinate medical camps', 'Plan demonstration outreach with care teams.', '/camps'], ['Explore village coverage', 'Review aggregated synthetic coverage.', '/map']]
 }];
