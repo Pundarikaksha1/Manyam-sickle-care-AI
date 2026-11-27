@@ -4,6 +4,8 @@ React + Vite prototype for community screening and care coordination, with a pri
 
 Run `npm install`, then `npm run dev`. `npm run build` builds the frontend and a self-contained Worker at `dist/server/index.js`, with compressed public assets embedded. `npm run preview` serves that production Worker locally at `http://127.0.0.1:4173`. The deployment archive includes `dist/.openai/hosting.json`; it preserves the existing private Site.
 
+For a Render web service, set the build command to `yarn build` and the start command to `yarn start`. The start script serves the built Worker on Render's `PORT` and binds to `0.0.0.0`.
+
 The prototype includes synthetic records, scan-assisted local registration, local sample drafts, optional Gemini-written report explanations, symptom referral guidance, fixed simulated microscopy outputs, report downloads, a simplified HbA/HbS inheritance calculator, a schematic village map, care timelines, camp planning and accessibility settings. Clinical services, patient authentication, prescriptions, emergency dispatch and diagnostic AI are not connected. Enter synthetic details only.
 
 Illustrations use lightweight CSS and SVG. The Leaflet map uses a schematic offline overlay; the optional Three.js / React Three Fiber views have lightweight 2D alternatives. IndexedDB stores synthetic sample drafts. The production service worker precaches the application shell, route chunks, fonts and educational audio after the first online visit. Storage is browser-local and unencrypted; no production clinical workflow is provided.
