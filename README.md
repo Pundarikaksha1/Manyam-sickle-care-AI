@@ -12,7 +12,7 @@ English and Telugu are available through the language selector on the landing pa
 
 ## Role logins
 
-Open `/#/login` to choose a role. Each role has a separate login page, tailored dashboard and navigation. The demo password for all accounts is `CareDemo!2026`. Each login page has a **Fill demo details** button.
+Open `/#/login` to go directly to the ASHA worker split-screen login. Use the role switcher on the login form to open another role's login; there is no intermediate role-selection page. Each role has a separate login page, tailored dashboard and navigation. The demo password for all accounts is `CareDemo!2026`. Each login page has a **Fill demo details** button.
 
 Each login uses equal desktop split panels: a dark role-specific preview on the left and a focused form on the right. ASHA workers see a village network, doctors a care-record preview, laboratory technicians a simulated cell view, patients an appointment card, and administrators programme charts. The role switcher opens the corresponding page and clears entered credentials. On mobile the panels stack vertically. Both English and Telugu layouts are supported; previews use synthetic data.
 

@@ -19,7 +19,7 @@ import { LocaleProvider, LanguageSelect } from './i18n';
 import '@fontsource/noto-sans-telugu/500.css';
 import '@fontsource/noto-sans-telugu/600.css';
 import '@fontsource/noto-sans-telugu/700.css';
-import { AuthProvider, useAuth, LoginHub, RoleLogin, AccessGate, RoleDashboard, SessionDetails, canAccess, publicPaths } from './auth';
+import { AuthProvider, useAuth, LoginEntry, RoleLogin, AccessGate, RoleDashboard, SessionDetails, canAccess, publicPaths } from './auth';
 import { motion, MotionConfig } from 'framer-motion';
 import { saveDraft, loadDraft, clearDraft } from './offline';
 const CellLab = React.lazy(() => import('./CellLab'));
@@ -107,7 +107,7 @@ function App() {
     setLow,
     mask,
     setMask
-  }}><MotionConfig reducedMotion="user"><HashRouter><Scroll /><Routes><Route path="/" element={<Landing />} /><Route path="/login" element={<LoginHub />} /><Route path="/login/:roleId" element={<RoleLogin />} /><Route path="/*" element={<AccessGate><Shell /></AccessGate>} /></Routes></HashRouter></MotionConfig>{translateUI(toast && <div className="toast" role="status"><CheckCircle2 size={20} />{translateUI(toast)}<button onClick={() => setToast('')} aria-label={translateUI("Dismiss")}><X size={16} /></button></div>)}</Ctx.Provider>;
+  }}><MotionConfig reducedMotion="user"><HashRouter><Scroll /><Routes><Route path="/" element={<Landing />} /><Route path="/login" element={<LoginEntry />} /><Route path="/login/:roleId" element={<RoleLogin />} /><Route path="/*" element={<AccessGate><Shell /></AccessGate>} /></Routes></HashRouter></MotionConfig>{translateUI(toast && <div className="toast" role="status"><CheckCircle2 size={20} />{translateUI(toast)}<button onClick={() => setToast('')} aria-label={translateUI("Dismiss")}><X size={16} /></button></div>)}</Ctx.Provider>;
 }
 class LabBoundary extends React.Component {
   constructor(p) {
