@@ -78,7 +78,7 @@ Run `node --test server/gemini.test.mjs` for backend validation and security che
 
 ## Community healthcare modules
 
-The **Community Healthcare** sidebar group opens all five modules without changing earlier routes. A persistent accessibility control is also available on the landing page, login pages and workspace.
+The community modules retain their existing routes. Their sidebar group and floating Zero-Reading Mode control have been removed from the landing page, login pages and workspace.
 
 | Module | Route | Implemented workflows |
 | --- | --- | --- |

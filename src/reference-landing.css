@@ -123,8 +123,6 @@
 
 
 
-body:has(.reference-landing) .accessibility-launcher{bottom:15px;right:16px;width:36px;height:36px;min-width:36px;padding:7px;border-radius:50%;background:#063b4de6;border:1px solid #37c0c678;box-shadow:0 0 12px #1d9ac23d}
-body:has(.reference-landing) .accessibility-launcher>span{display:none}
 .reference-landing[data-language=te] .launch-copy h1{font-size:clamp(43px,4.25vw,70px);line-height:1.35;letter-spacing:-1.7px;margin-top:18px;margin-bottom:21px}
 .reference-landing[data-language=te] .launch-description{line-height:1.7;margin-top:16px}
 .reference-landing[data-language=te] .launch-nav :is(a,button){font-size:11px;padding-inline:10px}

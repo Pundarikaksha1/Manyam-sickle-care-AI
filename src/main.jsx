@@ -18,7 +18,7 @@ import './locales/locale.css';
 import './community/community.css';
 import {Ctx,useApp} from './appContext';
 import {CommunityProvider,useCommunity} from './community/store';
-import AccessibilityPage,{AccessibilityProvider,AccessibilityLauncher} from './community/Accessibility';
+import AccessibilityPage,{AccessibilityProvider} from './community/Accessibility';
 import {communityNav,LoadingModule} from './community/shared';
 import {PainHistoryEmbed} from './community/PainMap';
 const LifeMapDashboard=React.lazy(()=>import('./community/LifeMap'));
@@ -119,7 +119,7 @@ function App() {
     setLow,
     mask,
     setMask
-  }}><MotionConfig reducedMotion="user"><HashRouter><Scroll /><AccessibilityLauncher/><React.Suspense fallback={<LoadingModule/>}><Routes><Route path="/" element={<Landing />} /><Route path="/login" element={<LoginEntry />} /><Route path="/login/:roleId" element={<RoleLogin />} /><Route path="/health-kiosk/*" element={<HealthKiosk education={<Awareness/>} emergency={<Emergency/>}/>} /><Route path="/*" element={<AccessGate><Shell /></AccessGate>} /></Routes></React.Suspense></HashRouter></MotionConfig>{translateUI(toast && <div className="toast" role="status"><CheckCircle2 size={20} />{translateUI(toast)}<button onClick={() => setToast('')} aria-label={translateUI("Dismiss")}><X size={16} /></button></div>)}</Ctx.Provider>;
+  }}><MotionConfig reducedMotion="user"><HashRouter><Scroll /><React.Suspense fallback={<LoadingModule/>}><Routes><Route path="/" element={<Landing />} /><Route path="/login" element={<LoginEntry />} /><Route path="/login/:roleId" element={<RoleLogin />} /><Route path="/health-kiosk/*" element={<HealthKiosk education={<Awareness/>} emergency={<Emergency/>}/>} /><Route path="/*" element={<AccessGate><Shell /></AccessGate>} /></Routes></React.Suspense></HashRouter></MotionConfig>{translateUI(toast && <div className="toast" role="status"><CheckCircle2 size={20} />{translateUI(toast)}<button onClick={() => setToast('')} aria-label={translateUI("Dismiss")}><X size={16} /></button></div>)}</Ctx.Provider>;
 }
 class LabBoundary extends React.Component {
   constructor(p) {
