@@ -1,6 +1,6 @@
-import React,{useEffect,useRef,useState} from 'react';
+import React,{useState} from 'react';
 import {Link} from 'react-router-dom';
-import {Activity,ArrowRight,ArrowUpRight,ChevronLeft,ChevronRight,Heart,HeartPulse,Home,MapPin,Menu,Mouse,Play,ShieldCheck,Stethoscope,TrendingUp,UserRound,Users,X,Zap} from 'lucide-react';
+import {Activity,ArrowRight,ArrowUpRight,Heart,HeartPulse,Home,MapPin,Menu,Mouse,Play,ShieldCheck,TrendingUp,UserRound,Users,X,Zap} from 'lucide-react';
 import {LanguageSelect,useI18n} from './i18n';
 import './reference-landing.css';
 
@@ -29,24 +29,8 @@ function useCopy(){const{lang,tr}=useI18n();return{lang,t:text=>lang==='te'?(tel
 
 function LandingLogo(){return <Link className="launch-brand" to="/" aria-label="Manyam SickleCare AI"><svg width="43" height="49" viewBox="0 0 43 52" aria-hidden="true"><defs><linearGradient id="launch-logo-fill" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#9bfff1"/><stop offset=".5" stopColor="#05e2c7"/><stop offset="1" stopColor="#00aebf"/></linearGradient></defs><path d="M21.5 1 33 21.5 21.5 34 10 21.5Z" fill="url(#launch-logo-fill)"/><path d="M4 19c11 3 17 10 17.5 22C10 38 3 31 4 19Z" fill="#16e6d4"/><path d="M39 19c-11 3-17 10-17.5 22C33 38 40 31 39 19Z" fill="#00b9b5"/><path d="M4 34c1 11 9 16 17.5 16S38 45 39 34c-5 7-11 9-17.5 9S9 41 4 34Z" fill="url(#launch-logo-fill)"/><path d="m21.5 9 6 12-6 7-6-7Z" fill="#001e30" opacity=".6"/></svg><span>Manyam<small>HEALTHCARE</small></span></Link>}
 
-function CareStory({onClose}){
-  const{t}=useCopy(),dialog=useRef(null);const[index,setIndex]=useState(0);
-  const stories=[
-    {title:'A conversation can be the first step.',text:'Record symptoms and prepare for a conversation with a qualified healthcare worker.',action:'Open screening',path:'/screening',Icon:HeartPulse},
-    {title:'Make a report easier to understand.',text:'Read a blood report, check the extracted values, and prepare a draft for clinician review.',action:'Review a blood report',path:'/blood-report',Icon:Activity},
-    {title:'Keep the next care step in view.',text:'Bring follow-ups, care notes and patient journeys together in one workspace.',action:'Explore the workspace',path:'/dashboard',Icon:Users}
-  ];
-  const story=stories[index];
-  useEffect(()=>{const node=dialog.current;node.showModal();return()=>{if(node.open)node.close()}},[]);
-  return <dialog ref={dialog} className="impact-story" aria-labelledby="care-story-title" onCancel={event=>{event.preventDefault();onClose()}} onClick={event=>{if(event.target===event.currentTarget)onClose()}}>
-    <button className="story-close" onClick={onClose} aria-label={t('Close care story')}><X size={22}/></button>
-    <div className="story-photo"><img src="/landing/community-care.webp" alt={t('Illustrative care photography')}/><span>{t('Care journey')}</span></div>
-    <div className="story-content"><span className="story-symbol"><story.Icon size={28}/></span><p className="story-eyebrow">{t('Care that stays connected.')}</p><h2 id="care-story-title">{t(story.title)}</h2><p>{t(story.text)}</p><Link className="launch-primary" to={story.path} onClick={onClose}>{t(story.action)}<ArrowUpRight size={18}/></Link><div className="story-controls"><button disabled={index===0} onClick={()=>setIndex(index-1)} aria-label={t('Previous story')}><ChevronLeft size={20}/></button><div>{stories.map((s,i)=><button key={s.path} onClick={()=>setIndex(i)} aria-label={t(s.title)} aria-current={i===index?'step':undefined}/>)}</div><button disabled={index===stories.length-1} onClick={()=>setIndex(index+1)} aria-label={t('Next story')}><ChevronRight size={20}/></button></div></div>
-  </dialog>;
-}
-
 export default function ReferenceLanding({children}){
-  const{lang,t}=useCopy();const[menu,setMenu]=useState(false),[story,setStory]=useState(false);
+  const{lang,t}=useCopy();const[menu,setMenu]=useState(false);
   const scroll=id=>{setMenu(false);document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})};
   const features=[{Icon:Users,title:'For Tribal Communities',text:'Healthcare within reach for every family.',path:'/health-kiosk'},
     {Icon:Zap,title:'AI-Powered Insights',text:'Reviewed reports. Clearer next steps.',path:'/blood-report'},
@@ -73,11 +57,10 @@ export default function ReferenceLanding({children}){
       </div>
       <aside className="launch-metric" aria-label={t('Illustrative figure')}><svg viewBox="0 0 150 42" aria-hidden="true"><defs><linearGradient id="ecg-fade"><stop stopColor="#04e9dd"/><stop offset="1" stopColor="#04e9dd" stopOpacity="0"/></linearGradient></defs><path d="M0 25H12l4-10 5 22 6-32 6 23 5-8 4 5h14l5-18 5 23 5-10 5 5h14l3-6 4 6h53" fill="none" stroke="url(#ecg-fade)" strokeWidth="2"/></svg><strong>98<span>%</span></strong><div><span>{t('Illustrative figure')}<small>{t('Not clinical accuracy')}</small></span><TrendingUp size={22}/></div></aside>
       <div className="launch-features">{features.map(({Icon,title,text,path})=><Link key={path} to={path} className="launch-feature"><span className="launch-feature-icon"><Icon size={43} strokeWidth={1.6}/></span><span className="launch-feature-copy"><strong>{t(title)}</strong><span>{t(text)}</span></span><span className="launch-feature-link"><ArrowRight size={16}/></span></Link>)}</div>
-      <div className="launch-care-frame"><div className="launch-care-photo"><img src="/landing/community-care.webp" alt={t('Illustrative care photography')}/><button onClick={()=>setStory(true)} className="launch-watch" aria-label={t('Watch our impact')}><span><Play size={22} fill="currentColor"/></span><strong>{t('Watch Our Impact')}</strong></button></div></div>
+      <div className="launch-care-frame"><div className="launch-care-photo"><img src="/landing/community-care.webp" alt={t('Illustrative care photography')}/></div></div>
       <div className="launch-bottom"><svg className="launch-wave" viewBox="0 0 1512 92" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="launch-wave-fill" x1="0" y1="0" x2="1" y2="0"><stop stopColor="#041426"/><stop offset=".65" stopColor="#0a2446"/><stop offset="1" stopColor="#09213f"/></linearGradient></defs><path d="M0 26C245-27 554 122 824 62S1145 17 1512 17V92H0Z" fill="url(#launch-wave-fill)" stroke="#388fc1" strokeWidth=".7"/></svg><div className="launch-bottom-content"><span className="launch-tagline"><Activity size={42}/>{t('Health for a Stronger Tomorrow')}</span><button onClick={()=>scroll('mission')} className="launch-scroll"><Mouse size={20}/>{t('Scroll to Explore')}</button><span className="launch-location"><MapPin size={18} fill="currentColor"/>{t('Andhra Pradesh')}</span><svg className="launch-tribal-pattern" width="86" height="48" viewBox="0 0 86 48" fill="none" aria-hidden="true"><path d="m0 43 22-22 22 22 22-22 22 22M0 32 22 10l22 22L66 10l22 22M8 43l14-14 14 14m16 0 14-14 14 14M14 9l8-8 8 8m28 0 8-8 8 8" stroke="currentColor" strokeWidth="2"/></svg></div></div>
     </section>
     <main className="reference-details">{children}</main>
     <footer className="reference-footer" id="about"><LandingLogo/><p>{t('Early Screening. Timely Care. Healthier Tribal Communities.')}</p><Link to="/awareness">{t('Knowledge centre')}<ArrowUpRight size={17}/></Link></footer>
-    {story&&<CareStory onClose={()=>setStory(false)}/>}
   </div>;
 }

@@ -26,9 +26,11 @@ Each login uses equal desktop split panels: a dark role-specific preview on the 
 
 Workspace Patient Registration is exclusive to ASHA workers. Its dashboard action, sidebar entry and related workspace links are hidden for other roles, and direct visits to `/#/registration` show an access message. The separate public kiosk sample retains its assisted registration workflow.
 
-## Aadhaar scan registration
+## Patient registration
 
-Manual patient identity entry has been replaced in both the ASHA registration page and kiosk registration. Obtain scan consent, use **Scan with camera** or **Upload Aadhaar image**, review the read-only extracted demographics, add optional clinical notes, and confirm the review/registration consent. Incorrect or missing identity fields require a clearer scan. The address side can be scanned to add address fields; another name or conflicting birth date is rejected. A synthetic sample card exercises the same image-decoding path through **Try a synthetic sample scan**.
+Both the ASHA workspace and assisted kiosk registration offer **Aadhaar scan** and **Manual entry**. Workspace registration remains exclusive to ASHA workers. Manual entry requires a patient name, date of birth or whole-number reported age (0–120), gender and village. Mobile number, mandal, district, state, PIN code and address are optional; supplied mobile numbers and PIN codes are validated. Age-only entries do not invent a birth date or birth year. The medical-history and review/consent steps are shared by both methods. Manually entered records explicitly retain an unverified `manual-entry` identity source.
+
+For Aadhaar scanning, obtain scan consent, use **Scan with camera** or **Upload Aadhaar image**, review the read-only extracted demographics, add optional clinical notes, and confirm the review/registration consent. Incorrect or missing extracted identity fields require a clearer scan. The address side can be scanned to add address fields; another name or conflicting birth date is rejected. A synthetic sample card exercises the same image-decoding path through **Try a synthetic sample scan**. Switching methods stops camera/OCR work and clears review/consent while preserving the separate input values. Drafts preserve their entry method; earlier scanned version-2 drafts remain readable. Restored drafts always need fresh review and consent.
 
 On the **Medical history** step, **Fill sample medical history** fills empty screening, family history, conditions, laboratory and symptom notes with editable synthetic examples in the selected interface language. Existing notes remain intact, and the examples follow the normal draft and registration saving flow.
 
@@ -108,7 +110,7 @@ Source modules live in `src/community/`; shared providers, cards, scanners, maps
 
 ## Brand assets
 
-The landing page follows the supplied dark healthcare reference, with a teal leaf/drop emblem, heart-and-village artwork, curved care photograph, feature links, section navigation and an accessible care-story dialog. `src/ReferenceLanding.jsx` and `src/reference-landing.css` contain the responsive English/Telugu layout. Generated illustrative imagery is bundled under `public/landing/`; the percentage card is explicitly illustrative and does not claim validated diagnostic accuracy. The Community Healthcare navigation group has been removed from the workspace sidebar; its existing routes remain available.
+The landing page follows the supplied dark healthcare reference, with a teal leaf/drop emblem, heart-and-village artwork, curved care photograph, feature links and section navigation. The care photo has no video/play overlay or caption. `src/ReferenceLanding.jsx` and `src/reference-landing.css` contain the responsive English/Telugu layout. Generated illustrative imagery is bundled under `public/landing/`; the percentage card is explicitly illustrative and does not claim validated diagnostic accuracy. The Community Healthcare navigation group has been removed from the workspace sidebar; its existing routes remain available.
 
 The workspace logo combines a teal blood-drop outline and a ruby crescent-shaped cell. `src/Brand.jsx` shares this emblem and accessible text wordmark across the workspace, health-card preview and all role logins. The browser favicon and installable-app icons use the same symbol.
 

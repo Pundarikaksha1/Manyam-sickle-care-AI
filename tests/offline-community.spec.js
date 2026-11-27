@@ -61,4 +61,5 @@ test('Aadhaar image OCR and scanned drafts work without a network after shell in
   await page.reload();await page.getByRole('button',{name:'Restore saved draft',exact:true}).click();
   await expect(page.locator('.aadhaar-details')).toContainText('Anitha Rao');
   await expect(page.getByLabel('Patient name',{exact:true})).toHaveCount(0);
+  await page.getByRole('button',{name:/^Manual entry/}).click();await page.getByLabel('Patient name',{exact:true}).fill('Sample Offline Patient');await page.getByLabel('Birth details',{exact:true}).selectOption('age');await page.getByLabel('Age in years',{exact:true}).fill('30');await page.getByLabel('Gender',{exact:true}).selectOption('Female');await page.getByLabel('Village',{exact:true}).fill('Araku');await page.getByRole('button',{name:'Save draft',exact:true}).click();await expect(page.getByRole('status').last()).toContainText('saved offline');await page.reload();await page.getByRole('button',{name:'Restore saved draft',exact:true}).click();await expect(page.getByLabel('Patient name',{exact:true})).toHaveValue('Sample Offline Patient');await expect(page.getByLabel('Age in years',{exact:true})).toHaveValue('30');
 });

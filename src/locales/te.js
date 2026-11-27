@@ -2,8 +2,9 @@ import {communityTe} from './community-te';
 import {aadhaarTe} from './aadhaar-te';
 import {bloodReportTe} from './blood-report-te';
 import {geminiTe} from './gemini-te';
+import {manualRegistrationTe} from './manual-registration-te';
 // English source phrases are keys. IDs, credentials and stored form values are never translated.
-export const te={...communityTe,...aadhaarTe,...bloodReportTe,...geminiTe,
+export const te={...communityTe,...aadhaarTe,...bloodReportTe,...geminiTe,...manualRegistrationTe,
   'Upload another image':'మరో చిత్రాన్ని అప్‌లోడ్ చేయండి',
   'Upload blood-smear image':'రక్తపు పూత చిత్రాన్ని అప్‌లోడ్ చేయండి',
   'The image could not be opened. Please choose another image.':'చిత్రాన్ని తెరవలేకపోయాం. మరో చిత్రాన్ని ఎంచుకోండి.',

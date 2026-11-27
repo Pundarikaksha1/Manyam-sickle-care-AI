@@ -17,6 +17,10 @@ export function safeProfile(profile) {
   const result=Object.fromEntries(fields.map(k=>[k,clean(profile[k])]));
   result.name=result.name.slice(0,80);
   const birth=birthDetails(result.dob||profile.birthYear);Object.assign(result,birth);
+  if(result.identitySource==='manual-entry'){
+    if(!result.dob&&!profile.birthYear&&Number.isInteger(profile.age)&&profile.age>=0&&profile.age<=120){result.age=profile.age;result.ageEstimated=true}
+    if(/^[6-9]\d{9}$/.test(profile.phone||''))result.phone=profile.phone;
+  }
   result.gender=['Female','Male','Other'].includes(result.gender)?result.gender:'';
   result.pincode=/^\d{6}$/.test(result.pincode)?result.pincode:'';
   result.identityVerification='unverified';
