@@ -1,4 +1,12 @@
 export const aadhaarTe={
+ 'Fill demo medical history':'డెమో వైద్య చరిత్రను నింపండి',
+ 'Synthetic examples only. Existing notes are kept.':'ఇవి కల్పిత ఉదాహరణలు మాత్రమే. ఉన్న గమనికలు అలాగే ఉంటాయి.',
+ 'Demo medical history added to empty fields. You can edit the notes before saving.':'ఖాళీ అంశాలలో డెమో వైద్య చరిత్ర నింపబడింది. భద్రపరచే ముందు గమనికలను సవరించవచ్చు.',
+ 'DEMO: A community screening visit was recorded. Follow-up is pending.':'డెమో: సామాజిక స్క్రీనింగ్ సందర్శన నమోదైంది. తదుపరి సందర్శన పెండింగ్‌లో ఉంది.',
+ 'DEMO: A fictional family member had sickle cell screening; the result is unavailable.':'డెమో: కల్పిత కుటుంబ సభ్యునికి సికిల్ సెల్ స్క్రీనింగ్ జరిగింది; ఫలితం అందుబాటులో లేదు.',
+ 'DEMO: No confirmed health conditions are recorded in this example.':'డెమో: ఈ ఉదాహరణలో నిర్ధారించిన ఆరోగ్య సమస్యలు నమోదు కాలేదు.',
+ 'DEMO: A blood sample was collected. No verified laboratory result is available.':'డెమో: రక్త నమూనా సేకరించబడింది. ధృవీకరించిన ప్రయోగశాల ఫలితం అందుబాటులో లేదు.',
+ 'DEMO: The fictional patient reports occasional tiredness. No diagnosis is established.':'డెమో: కల్పిత రోగి అప్పుడప్పుడు అలసటగా ఉంటుందని చెబుతున్నారు. వ్యాధి నిర్ధారణ జరగలేదు.',
  'Register with an Aadhaar scan.':'ఆధార్ స్కాన్‌తో రోగిని నమోదు చేయండి.',
  'Scan once. Review the details. Create the patient record.':'స్కాన్ చేయండి. వివరాలను పరిశీలించండి. రోగి రికార్డును సృష్టించండి.',
  'Scan Aadhaar':'ఆధార్ స్కాన్','Registration progress':'నమోదు దశలు',
