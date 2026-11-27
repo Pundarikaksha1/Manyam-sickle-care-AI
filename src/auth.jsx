@@ -8,6 +8,9 @@ import LoginScene from './LoginScene';
 import Brand from './Brand';
 import { LanguageSelect } from './i18n';
 import WorkerLogin,{rememberedWorkerIdentity} from './WorkerLogin';
+import DoctorLogin,{rememberedDoctorIdentity} from './DoctorLogin';
+import AdminLogin,{rememberedAdminIdentity} from './AdminLogin';
+import LabLogin,{rememberedLabIdentity} from './LabLogin';
 const common = ['/blood-report', '/dashboard', '/awareness', '/genetics', '/emergency', '/settings', '/accessibility', '/lifemap', '/health-card', '/pain-map', '/health-kiosk'];
 export const roles = [{
   id: 'asha',
@@ -32,6 +35,7 @@ export const roles = [{
   icon: Stethoscope,
   color: '#5586cc',
   identity: 'doctor@manyam.example',
+  doctorId: 'DOC-001',
   label: 'Clinical email',
   person: 'Dr. Kavya',
   initials: 'DK',
@@ -47,6 +51,7 @@ export const roles = [{
   icon: Microscope,
   color: '#9580cb',
   identity: 'lab@manyam.example',
+  labId: 'LAB-001',
   label: 'Laboratory email',
   person: 'Lab Technician',
   initials: 'LT',
@@ -78,6 +83,7 @@ export const roles = [{
   icon: ShieldCheck,
   color: '#bc904e',
   identity: 'admin@manyam.example',
+  adminId: 'ADMIN-001',
   label: 'Administrator email',
   person: 'Administrator',
   initials: 'AD',
@@ -121,7 +127,7 @@ export function AuthProvider({
   const signIn = (id, identity, password) => {
     const chosen = roles.find(r => r.id === id);
     const entered=identity.trim().toLowerCase().replace(/@manyam\.demo$/,'@manyam.example');
-    const matchesIdentity=chosen&&(entered===chosen.identity.toLowerCase()||(chosen.id==='asha'&&entered===chosen.workerId.toLowerCase()));
+    const matchesIdentity=chosen&&(entered===chosen.identity.toLowerCase()||(chosen.id==='asha'&&entered===chosen.workerId.toLowerCase())||(chosen.id==='doctor'&&entered===chosen.doctorId.toLowerCase())||(chosen.id==='admin'&&entered===chosen.adminId.toLowerCase())||(chosen.id==='lab'&&entered===chosen.labId.toLowerCase()));
     if (!matchesIdentity || ![DEMO_PASSWORD,'CareDemo!2026'].includes(password)) return false;
     setSession({
       roleId: id,
@@ -180,12 +186,12 @@ export function RoleLogin() {
       signIn
     } = useAuth();
   const role = roles.find(r => r.id === roleId);
-  const [identity, setIdentity] = useState(()=>roleId==='asha'?rememberedWorkerIdentity():''),
+  const [identity, setIdentity] = useState(()=>roleId==='asha'?rememberedWorkerIdentity():roleId==='doctor'?rememberedDoctorIdentity():roleId==='admin'?rememberedAdminIdentity():roleId==='lab'?rememberedLabIdentity():''),
     [password, setPassword] = useState(''),
     [visible, setVisible] = useState(false),
     [error, setError] = useState('');
   useEffect(() => {
-    setIdentity(roleId==='asha'?rememberedWorkerIdentity():'');
+    setIdentity(roleId==='asha'?rememberedWorkerIdentity():roleId==='doctor'?rememberedDoctorIdentity():roleId==='admin'?rememberedAdminIdentity():roleId==='lab'?rememberedLabIdentity():'');
     setPassword('');
     setError('');
     setVisible(false);
@@ -194,7 +200,7 @@ export function RoleLogin() {
   const submit = e => {
     e.preventDefault();
     if (!signIn(role.id, identity, password)) {
-      setError(role.id==='asha'?'Check your worker email or ASHA ID and password, then try again.':'These details do not match this role’s sample account. Use the account shown below.');
+      setError(role.id==='asha'?'Check your worker email or ASHA ID and password, then try again.':role.id==='doctor'?'Check your clinical email or Doctor ID and password, then try again.':role.id==='admin'?'Check your administrator email or Admin ID and password, then try again.':role.id==='lab'?'Check your laboratory email or Technician ID and password, then try again.':'These details do not match this role’s sample account. Use the account shown below.');
       return false;
     }
     const requested = location.state?.from;
@@ -204,6 +210,9 @@ export function RoleLogin() {
     return true;
   };
   if(role.id==='asha')return <WorkerLogin role={{...role,passwordHint:DEMO_PASSWORD}} roles={roles} identity={identity} password={password} visible={visible} error={error} onIdentity={value=>{setIdentity(value);setError('')}} onPassword={value=>{setPassword(value);setError('')}} onVisible={()=>setVisible(!visible)} onSubmit={submit} onFill={()=>{setIdentity(role.identity);setPassword(DEMO_PASSWORD);setError('')}}/>;
+  if(role.id==='doctor')return <DoctorLogin role={{...role,passwordHint:DEMO_PASSWORD}} roles={roles} identity={identity} password={password} visible={visible} error={error} onIdentity={value=>{setIdentity(value);setError('')}} onPassword={value=>{setPassword(value);setError('')}} onVisible={()=>setVisible(!visible)} onSubmit={submit} onFill={()=>{setIdentity(role.identity);setPassword(DEMO_PASSWORD);setError('')}}/>;
+  if(role.id==='admin')return <AdminLogin role={{...role,passwordHint:DEMO_PASSWORD}} roles={roles} identity={identity} password={password} visible={visible} error={error} onIdentity={value=>{setIdentity(value);setError('')}} onPassword={value=>{setPassword(value);setError('')}} onVisible={()=>setVisible(!visible)} onSubmit={submit} onFill={()=>{setIdentity(role.identity);setPassword(DEMO_PASSWORD);setError('')}}/>;
+  if(role.id==='lab')return <LabLogin role={{...role,passwordHint:DEMO_PASSWORD}} roles={roles} identity={identity} password={password} visible={visible} error={error} onIdentity={value=>{setIdentity(value);setError('')}} onPassword={value=>{setPassword(value);setError('')}} onVisible={()=>setVisible(!visible)} onSubmit={submit} onFill={()=>{setIdentity(role.identity);setPassword(DEMO_PASSWORD);setError('')}}/>;
   return <div className="role-login" data-role={role.id} style={{
     '--role-accent': role.color
   }}><aside className="login-story"><Brand /><div className="login-story-content"><span className="login-role-badge"><role.icon size={17} />{translateUI(role.short)}</span><h1>{translateUI(role.title)}</h1><p>{translateUI(role.description)}</p><LoginScene role={role}/><ul>{translateUI(role.actions.map(([name]) => <li key={name}><Check size={17} />{translateUI(name)}</li>))}</ul></div><small>{translateUI("Early Screening. Timely Care. Healthier Tribal Communities.")}</small></aside><main className="login-form-side"><div className="login-language-row"><LanguageSelect /><Link className="back-to-roles" to="/">{translateUI("Back to home")}</Link></div><nav className="login-role-switcher" aria-label={translateUI('Choose a different role')}>{roles.map(option=><Link key={option.id} to={'/login/'+option.id} state={location.state} className={role.id===option.id?'active':''} aria-current={role.id===option.id?'page':undefined} aria-label={translateUI(option.name)+' '+translateUI('login')} title={translateUI(option.name)} style={{'--role-accent':option.color}}><option.icon size={18}/></Link>)}</nav><div className="login-form-content"><span className="role-choice-icon"><role.icon size={28} /></span><span className="eyebrow teal">{translateUI("MANYAM SICKLECARE AI")}</span><h2>{translateUI(role.name)}{translateUI(" login")}</h2><p>{translateUI("Welcome to your ")}{translateUI(role.short.toLowerCase())}{translateUI(".")}</p><form onSubmit={submit}><label className="field"><span>{translateUI(role.label)}</span><input name="identity" autoComplete="username" type={role.id === 'patient' ? 'text' : 'email'} placeholder={translateUI(role.identity)} value={identity} required onChange={e => {

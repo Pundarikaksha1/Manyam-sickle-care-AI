@@ -1,6 +1,6 @@
 import React,{useState} from 'react';
 import {Link,useLocation} from 'react-router-dom';
-import {ArrowRight,ChevronDown,ClipboardCheck,Eye,EyeOff,Fingerprint,Headset,HeartPulse,LockKeyhole,Plus,ShieldPlus,UserRound,UsersRound} from 'lucide-react';
+import {ArrowRight,ChevronDown,ClipboardCheck,Eye,EyeOff,Fingerprint,Headset,HeartPulse,Home,LockKeyhole,Plus,ShieldPlus,UserRound,UsersRound} from 'lucide-react';
 import {LanguageSelect,useI18n} from './i18n';
 import {Modal} from './community/shared';
 import './worker-login.css';
@@ -23,7 +23,10 @@ export default function WorkerLogin({role,roles,identity,password,visible,error,
       <p className="worker-quote">{tr('Together for a')}<br/><span>{tr('Healthier Society')}</span></p>
     </aside>
     <header className="worker-header"><WorkerBrand/><span className="worker-header-rule"/><div><strong>{tr('ASHA Worker Portal')}</strong><span>{tr('Community Health Management')}</span></div></header>
-    <div className="worker-language"><LanguageSelect/><ChevronDown size={14} className="worker-language-chevron" aria-hidden="true"/></div>
+    <div className="worker-top-actions">
+      <Link to="/" className="worker-home-btn"><Home size={16} aria-hidden="true"/><span>{tr('Home')}</span></Link>
+      <div className="worker-language"><LanguageSelect/><ChevronDown size={14} className="worker-language-chevron" aria-hidden="true"/></div>
+    </div>
     <Plus className="worker-cross worker-cross-large" size={52} strokeWidth={5} aria-hidden="true"/><Plus className="worker-cross worker-cross-small" size={29} strokeWidth={5} aria-hidden="true"/>
     <svg className="worker-botanical" viewBox="0 0 105 200" aria-hidden="true"><g fill="#76d3c3"><path d="M91 3C37 23 46 61 91 81 111 43 104 20 91 3ZM37 32C4 48 22 91 68 101 73 67 57 43 37 32ZM96 95C57 82 50 105 62 142 101 139 119 115 96 95ZM29 112C5 130 19 164 57 166 57 135 45 117 29 112ZM98 151C62 135 54 167 61 192 84 189 102 174 98 151Z"/></g><path d="M65 200Q79 85 93 21" fill="none" stroke="#76d3c3" strokeWidth="3"/></svg>
     <svg className="worker-ribbon" viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="worker-ribbon-fill"><stop stopColor="#009d90"/><stop offset=".55" stopColor="#008f83"/><stop offset="1" stopColor="#91e2d5" stopOpacity=".35"/></linearGradient></defs><path d="M0 240C200 175 430 260 560 0c70 160 183 200 440 99v141Z" fill="#00b7aa"/><path d="M0 240C217 188 430 265 585 52c90 170 220 144 415 91v97Z" fill="#4dcbb8"/><path d="M0 240c231-68 437 33 616-123 90 125 222 91 384 64v59Z" fill="url(#worker-ribbon-fill)"/></svg>
