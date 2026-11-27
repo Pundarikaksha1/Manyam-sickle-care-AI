@@ -110,7 +110,7 @@ Source modules live in `src/community/`; shared providers, cards, scanners, maps
 
 ## Brand assets
 
-The landing page follows the supplied dark healthcare reference, with a teal leaf/drop emblem, heart-and-village artwork, curved care photograph, feature links and section navigation. The care photo has no video/play overlay or caption. `src/ReferenceLanding.jsx` and `src/reference-landing.css` contain the responsive English/Telugu layout. Generated illustrative imagery is bundled under `public/landing/`; the percentage card is explicitly illustrative and does not claim validated diagnostic accuracy. The Community Healthcare navigation group has been removed from the workspace sidebar; its existing routes remain available.
+The landing page follows the supplied dark healthcare reference, with a teal leaf/drop emblem, heart-and-village artwork, curved care photograph, feature links and section navigation. The care photo has no video/play overlay or caption. `src/ReferenceLanding.jsx` and `src/reference-landing.css` contain the responsive English/Telugu layout. Generated illustrative imagery is bundled under `public/landing/`. The Community Healthcare navigation group has been removed from the workspace sidebar; its existing routes remain available.
 
 The workspace logo combines a teal blood-drop outline and a ruby crescent-shaped cell. `src/Brand.jsx` shares this emblem and accessible text wordmark across the workspace, health-card preview and all role logins. The browser favicon and installable-app icons use the same symbol.
 

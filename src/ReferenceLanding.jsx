@@ -1,6 +1,6 @@
 import React,{useState} from 'react';
 import {Link} from 'react-router-dom';
-import {Activity,ArrowRight,ArrowUpRight,Heart,HeartPulse,Home,MapPin,Menu,Mouse,Play,ShieldCheck,TrendingUp,UserRound,Users,X,Zap} from 'lucide-react';
+import {Activity,ArrowRight,ArrowUpRight,Heart,HeartPulse,Home,MapPin,Menu,Mouse,Play,ShieldCheck,UserRound,Users,X,Zap} from 'lucide-react';
 import {LanguageSelect,useI18n} from './i18n';
 import './reference-landing.css';
 
@@ -10,7 +10,6 @@ const telugu={
   'For Tribal Communities':'గిరిజన సమాజాల కోసం','Healthcare within reach for every family.':'ప్రతి కుటుంబానికి అందుబాటులో ఆరోగ్య సంరక్షణ.',
   'AI-Powered Insights':'AI ఆధారిత అవగాహన','Reviewed reports. Clearer next steps.':'పరిశీలించిన నివేదికలు. స్పష్టమైన తదుపరి చర్యలు.',
   'Better Health Tomorrow':'రేపటి మెరుగైన ఆరోగ్యం','Prevent. Protect. Thrive.':'నివారించండి. రక్షించుకోండి. ఆరోగ్యంగా జీవించండి.',
-  'Illustrative figure':'నమూనా సంఖ్య','Not clinical accuracy':'వైద్య ఖచ్చితత్వం కాదు',
   'Watch Our Impact':'మన సంరక్షణ ప్రయాణం','Watch our impact':'మన సంరక్షణ ప్రయాణం',
   'Health for a Stronger Tomorrow':'ఆరోగ్యవంతమైన రేపటి కోసం','Scroll to Explore':'మరింత తెలుసుకోండి',
   'Andhra Pradesh':'ఆంధ్ర ప్రదేశ్','Open main menu':'ప్రధాన మెనూ తెరవండి','Close main menu':'ప్రధాన మెనూ మూసివేయండి',
@@ -55,7 +54,6 @@ export default function ReferenceLanding({children}){
         <div className="launch-actions"><Link to="/screening" className="launch-primary"><Activity size={23}/>{t('Start screening')}<ArrowRight size={18}/></Link><Link to="/dashboard" className="launch-secondary"><span><Play size={13} fill="currentColor"/></span>{t('Explore dashboard')}<ArrowUpRight size={17}/></Link></div>
         <div className="launch-trust"><span className="launch-faces" aria-hidden="true"><span className="face-doctor"/><span className="face-child"/><span><Heart size={13} fill="currentColor"/></span></span><span>{t('Built for Tribal Families')}</span><i/><ShieldCheck size={23} fill="currentColor"/><span>{t('Privacy First')}</span></div>
       </div>
-      <aside className="launch-metric" aria-label={t('Illustrative figure')}><svg viewBox="0 0 150 42" aria-hidden="true"><defs><linearGradient id="ecg-fade"><stop stopColor="#04e9dd"/><stop offset="1" stopColor="#04e9dd" stopOpacity="0"/></linearGradient></defs><path d="M0 25H12l4-10 5 22 6-32 6 23 5-8 4 5h14l5-18 5 23 5-10 5 5h14l3-6 4 6h53" fill="none" stroke="url(#ecg-fade)" strokeWidth="2"/></svg><strong>98<span>%</span></strong><div><span>{t('Illustrative figure')}<small>{t('Not clinical accuracy')}</small></span><TrendingUp size={22}/></div></aside>
       <div className="launch-features">{features.map(({Icon,title,text,path})=><Link key={path} to={path} className="launch-feature"><span className="launch-feature-icon"><Icon size={43} strokeWidth={1.6}/></span><span className="launch-feature-copy"><strong>{t(title)}</strong><span>{t(text)}</span></span><span className="launch-feature-link"><ArrowRight size={16}/></span></Link>)}</div>
       <div className="launch-care-frame"><div className="launch-care-photo"><img src="/landing/community-care.webp" alt={t('Illustrative care photography')}/></div></div>
       <div className="launch-bottom"><svg className="launch-wave" viewBox="0 0 1512 92" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="launch-wave-fill" x1="0" y1="0" x2="1" y2="0"><stop stopColor="#041426"/><stop offset=".65" stopColor="#0a2446"/><stop offset="1" stopColor="#09213f"/></linearGradient></defs><path d="M0 26C245-27 554 122 824 62S1145 17 1512 17V92H0Z" fill="url(#launch-wave-fill)" stroke="#388fc1" strokeWidth=".7"/></svg><div className="launch-bottom-content"><span className="launch-tagline"><Activity size={42}/>{t('Health for a Stronger Tomorrow')}</span><button onClick={()=>scroll('mission')} className="launch-scroll"><Mouse size={20}/>{t('Scroll to Explore')}</button><span className="launch-location"><MapPin size={18} fill="currentColor"/>{t('Andhra Pradesh')}</span><svg className="launch-tribal-pattern" width="86" height="48" viewBox="0 0 86 48" fill="none" aria-hidden="true"><path d="m0 43 22-22 22 22 22-22 22 22M0 32 22 10l22 22L66 10l22 22M8 43l14-14 14 14m16 0 14-14 14 14M14 9l8-8 8 8m28 0 8-8 8 8" stroke="currentColor" strokeWidth="2"/></svg></div></div>
