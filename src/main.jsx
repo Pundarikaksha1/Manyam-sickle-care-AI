@@ -361,7 +361,16 @@ function Analysis() {
     [done, setDone] = useState(false),
     [zoom, setZoom] = useState(1),
     [annotated, setAnnotated] = useState(true);
-  const viewer = useRef();
+  const viewer = useRef(), uploadInput = useRef(), imageReader = useRef();
+  useEffect(() => () => imageReader.current?.abort(), []);
+  function replaceImage(nextImage, nextName) {
+    setRunning(false);
+    setProgress(0);
+    setDone(false);
+    setZoom(1);
+    setImage(nextImage);
+    setName(nextName);
+  }
   useEffect(() => {
     if (!running) return;
     const t = setInterval(() => setProgress(p => {
@@ -380,21 +389,21 @@ function Analysis() {
       notify('Choose a PNG, JPG or WebP image smaller than 10 MB.');
       return;
     }
+    imageReader.current?.abort();
     const reader = new FileReader();
+    imageReader.current = reader;
     reader.onload = () => {
-      setImage(reader.result);
-      setName(file.name);
-      setDone(false);
+      replaceImage(reader.result, file.name);
     };
+    reader.onerror = () => notify('The image could not be opened. Please choose another image.');
     reader.readAsDataURL(file);
   }
   return <><Heading eyebrow="AI BLOOD CELL ANALYSIS STUDIO" title={translateUI("A closer look. A clearer conversation.")} description={translateUI("Explore an illustrative blood smear analysis workflow.")} /><div className="notice amber-notice"><Microscope size={18} />{translateUI(" Simulated Analysis — Not a Medical Diagnosis. Outputs are fixed demonstration values and do not analyse your image.")}</div><div className="studio"><Card title={translateUI("Image source")} sub={translateUI("Use sample or de-identified demo media")}><label className="upload-zone" onDragOver={e => e.preventDefault()} onDrop={e => {
           e.preventDefault();
           upload(e.dataTransfer.files[0]);
-        }}><Upload size={28} /><b>{translateUI("Drop an image here")}</b><span>{translateUI("or click to browse")}</span><small>{translateUI("JPG, PNG, WebP · up to 10 MB")}</small><input type="file" accept="image/png,image/jpeg,image/webp" onChange={e => upload(e.target.files[0])} /></label><h4>{translateUI("Sample gallery")}</h4><button className="sample-button" onClick={() => {
-          setImage('');
-          setName('Demonstration sample');
-          setDone(false);
+        }}><Upload size={28} /><b>{translateUI("Drop an image here")}</b><span>{translateUI("or click to browse")}</span><small>{translateUI("JPG, PNG, WebP · up to 10 MB")}</small><input ref={uploadInput} type="file" accept="image/png,image/jpeg,image/webp" aria-label={translateUI("Upload blood-smear image")} onChange={e => { upload(e.target.files[0]); e.target.value = ""; }} /></label><h4>{translateUI("Sample gallery")}</h4><button className="sample-button" onClick={() => {
+          imageReader.current?.abort();
+          replaceImage('', 'Demonstration sample');
         }}><div className="sample-cells">{translateUI("◉ ◉ ◖ ◉")}</div>{translateUI("Illustrated blood smear")}</button><p className="muted">{translateUI("Microscope capture requires connected hardware. Upload a demonstration capture above.")}</p></Card><Card className="viewer-card"><div className="viewer-toolbar"><span>{translateUI(name)}</span><div><button aria-label={translateUI("Zoom in")} onClick={() => setZoom(Math.min(zoom + .2, 2.5))}><ZoomIn size={18} /></button><button aria-label={translateUI("Zoom out")} onClick={() => setZoom(Math.max(zoom - .2, .6))}><ZoomOut size={18} /></button><button aria-label={translateUI("Fullscreen")} onClick={() => {
               if (viewer.current.requestFullscreen) viewer.current.requestFullscreen();else notify('Fullscreen is unavailable in this browser');
             }}><Maximize size={18} /></button></div></div><div ref={viewer} className={'microscopy ' + (running ? 'scanning' : '')}><div style={{
@@ -405,7 +414,7 @@ function Analysis() {
               left: i * 29 % 90 + '%',
               top: i * 37 % 88 + '%',
               transform: `rotate(${i * 23}deg)`
-            }} />))}{translateUI(done && annotated && <><div className="bounding b1"><small>{translateUI("Normal-appearing · DEMO")}</small></div><div className="bounding b2 abnormal"><small>{translateUI("Potentially sickle-shaped · DEMO")}</small></div></>)}</div>{translateUI(running && <div className="scan-line" />)}<span className="viewer-watermark">{translateUI("SYNTHETIC VISUALISATION")}</span></div><div className="viewer-bottom"><Pill>{translateUI(Math.round(zoom * 100))}{translateUI("%")}</Pill><label className="checkbox"><input type="checkbox" checked={annotated} onChange={e => setAnnotated(e.target.checked)} />{translateUI(" Show mock overlays")}</label></div></Card><Card title={translateUI("Analysis summary")} sub={translateUI("Illustrative values only")}><Pill>{translateUI("Demo image quality: good")}</Pill><div className="analysis-progress"><span>{translateUI(running ? 'Simulating analysis…' : done ? 'Simulation complete' : 'Ready for simulation')}</span><progress max="100" value={progress} /></div>{translateUI([['Detected cells', done ? '128' : '—'], ['Normal-appearing', done ? '112' : '—'], ['Potentially abnormal', done ? '16' : '—']].map(([k, v]) => <div className="metric" key={k}><span>{translateUI(k)}</span><strong>{translateUI(v)}</strong></div>))}<Button disabled={running} onClick={() => {
+            }} />))}{translateUI(done && annotated && <><div className="bounding b1"><small>{translateUI("Normal-appearing · DEMO")}</small></div><div className="bounding b2 abnormal"><small>{translateUI("Potentially sickle-shaped · DEMO")}</small></div></>)}</div>{translateUI(running && <div className="scan-line" />)}<span className="viewer-watermark">{translateUI("SYNTHETIC VISUALISATION")}</span></div><div className="viewer-bottom"><Pill>{translateUI(Math.round(zoom * 100))}{translateUI("%")}</Pill><label className="checkbox"><input type="checkbox" checked={annotated} onChange={e => setAnnotated(e.target.checked)} />{translateUI(" Show mock overlays")}</label></div><Button secondary onClick={() => uploadInput.current?.click()}><Upload size={18} />{translateUI("Upload another image")}</Button></Card><Card title={translateUI("Analysis summary")} sub={translateUI("Illustrative values only")}><Pill>{translateUI("Demo image quality: good")}</Pill><div className="analysis-progress"><span>{translateUI(running ? 'Simulating analysis…' : done ? 'Simulation complete' : 'Ready for simulation')}</span><progress max="100" value={progress} /></div>{translateUI([['Detected cells', done ? '128' : '—'], ['Normal-appearing', done ? '112' : '—'], ['Potentially abnormal', done ? '16' : '—']].map(([k, v]) => <div className="metric" key={k}><span>{translateUI(k)}</span><strong>{translateUI(v)}</strong></div>))}<Button disabled={running} onClick={() => {
           setProgress(0);
           setDone(false);
           setRunning(true);
