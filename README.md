@@ -14,11 +14,13 @@ English and Telugu are available through the language selector on the landing pa
 
 Open `/#/login` to go directly to the ASHA worker split-screen login. Use the role switcher on the login form to open another role's login; there is no intermediate role-selection page. Each role has a separate login page, tailored dashboard and navigation. The sample password for all accounts is `CareAccess!2026`. Each login page has a **Fill login details** button.
 
-Each login uses equal desktop split panels: a dark role-specific preview on the left and a focused form on the right. ASHA workers see a village network, doctors a care-record preview, laboratory technicians a simulated cell view, patients an appointment card, and administrators programme charts. The role switcher opens the corresponding page and clears entered credentials. On mobile the panels stack vertically. Both English and Telugu layouts are supported; previews use synthetic data.
+The ASHA worker login follows the supplied village-health reference: an illustrative rural health-worker photograph, teal community-care panel, curved accents and a white login card. It accepts the worker email or `ASHA-001` with the existing sample password. **Remember Me** stores only the username on this device; passwords and authentication sessions are not persisted by that checkbox. The biometric, password-assistance and support controls display clear guidance; no biometric authentication, password reset or outgoing support request is performed. Source: `src/WorkerLogin.jsx`, `src/worker-login.css`; artwork: `public/login/asha-village.webp`.
+
+The other role logins retain equal desktop split panels: a dark role-specific preview on the left and a focused form on the right. Doctors see a care-record preview, laboratory technicians a simulated cell view, patients an appointment card, and administrators programme charts. The role switcher opens the corresponding page and clears entered credentials, except that the ASHA username can be restored when explicitly remembered. On mobile the panels stack vertically. English and Telugu layouts are supported throughout; previews use synthetic data.
 
 | Role | Login page | Sample identity | Available tools |
 | --- | --- | --- | --- |
-| ASHA worker | `/#/login/asha` | `asha@manyam.example` | Registration, screening, monitoring, village map and camps |
+| ASHA worker | `/#/login/asha` | `asha@manyam.example` or `ASHA-001` | Registration, screening, monitoring, village map and camps |
 | Doctor | `/#/login/doctor` | `doctor@manyam.example` | Screening, analysis, reports, monitoring and village map |
 | Laboratory technician | `/#/login/lab` | `lab@manyam.example` | Analysis studio and laboratory reports |
 | Patient | `/#/login/patient` | `MS-2041` | Personal report and care overview |

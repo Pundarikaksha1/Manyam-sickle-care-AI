@@ -6,6 +6,7 @@ test('production shell opens unvisited modules offline, plays local audio and pr
   await page.goto('/');
   await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}))});
   await context.setOffline(true);
+  await page.goto('/#/login/asha');await expect(page.locator('.worker-login-card')).toBeVisible();expect(await page.locator('.worker-scene-photo').evaluate(async image=>{await image.decode();return image.naturalWidth>0})).toBe(true);
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   for(const route of ['lifemap','health-card','accessibility']){
     await page.goto('/#/'+route);
