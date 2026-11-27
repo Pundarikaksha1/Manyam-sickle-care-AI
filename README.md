@@ -102,13 +102,15 @@ All bookings, referrals, review states, map updates, emergency/contact actions a
 
 ### Audio and localization
 
-`public/audio/transcripts.json` contains 13 short instruction scripts in English and Telugu, with 26 matching MP3 files. Static scripts were synthesized using Google Translate TTS during development; playback reads the bundled files and sends no patient text to a speech service. Regional packs support a local recording (up to 2 MB) and instructions; local speakers should review these before use. Regional packs change spoken guidance, while interface languages remain English/Telugu. Browser speech recognition is optional, permission-dependent and may use the browser vendor's network service. It only selects a service for confirmation.
+`src/community/audio-transcripts.json` contains 13 short instruction scripts in English and Telugu, with 26 matching MP3 files under `public/audio/`. Static scripts were synthesized using Google Translate TTS during development; playback reads the bundled files and sends no patient text to a speech service. Regional packs support a local recording (up to 2 MB) and instructions; local speakers should review these before use. Regional packs change spoken guidance, while interface languages remain English/Telugu. Browser speech recognition is optional, permission-dependent and may use the browser vendor's network service. It only selects a service for confirmation.
 
 Source modules live in `src/community/`; shared providers, cards, scanners, maps, touch components, session management and storage are reusable. `vite.config.js` generates the production service worker's asset list. Development mode intentionally does not register a service worker.
 
 ## Brand assets
 
-The Manyam logo combines a teal blood-drop outline and a ruby crescent-shaped cell. `src/Brand.jsx` shares the emblem and accessible text wordmark across the landing page, workspace, health-card preview and all role logins. The browser favicon and installable-app icons use the same symbol.
+The landing page follows the supplied dark healthcare reference, with a teal leaf/drop emblem, heart-and-village artwork, curved care photograph, feature links, section navigation and an accessible care-story dialog. `src/ReferenceLanding.jsx` and `src/reference-landing.css` contain the responsive English/Telugu layout. Generated illustrative imagery is bundled under `public/landing/`; the percentage card is explicitly illustrative and does not claim validated diagnostic accuracy. The Community Healthcare navigation group has been removed from the workspace sidebar; its existing routes remain available.
+
+The workspace logo combines a teal blood-drop outline and a ruby crescent-shaped cell. `src/Brand.jsx` shares this emblem and accessible text wordmark across the workspace, health-card preview and all role logins. The browser favicon and installable-app icons use the same symbol.
 
 Downloadable transparent files in `public/brand/`:
 

@@ -5,7 +5,7 @@ import {useI18n,LanguageSelect} from '../i18n';
 import {useApp} from '../appContext';
 import {useCommunity,demoId} from './store';
 import {CField,CommunityHeading,Modal,Notice,OfflineStatusIndicator,Panel} from './shared';
-import transcripts from '../../public/audio/transcripts.json';
+import transcripts from './audio-transcripts.json';
 const AccessibilityContext=createContext(null);
 function saved(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 export function AccessibilityProvider({children}){const{lang}=useI18n(),store=useCommunity();const[zero,setZero]=useState(()=>saved('manyam-zero-mode',false)),[volume,setVolume]=useState(()=>saved('manyam-guide-volume',.8)),[guideLanguage,setGuideLanguage]=useState('ui'),[audioError,setAudioError]=useState('');const audio=useRef(null),last=useRef({key:'intro',text:''}),speechToken=useRef(0);
