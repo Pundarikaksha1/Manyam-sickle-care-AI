@@ -1,10 +1,10 @@
 # Manyam SickleCare AI
 
-React + Vite frontend prototype for community screening and care coordination.
+React + Vite prototype for community screening and care coordination, with a private server endpoint for optional Gemini draft writing.
 
-Run `npm install`, then `npm run dev`. Use `npm run build` for a static production bundle in `dist`.
+Run `npm install`, then `npm run dev`. `npm run build` builds the frontend and a self-contained Worker at `dist/server/index.js`, with compressed public assets embedded. `npm run preview` serves that production Worker locally at `http://127.0.0.1:4173`. The deployment archive includes `dist/.openai/hosting.json`; it preserves the existing private Site.
 
-The prototype includes synthetic records, scan-assisted local registration, local demo drafts, symptom referral guidance, fixed simulated image-analysis outputs, report downloads, a simplified HbA/HbS inheritance calculator, a schematic village map, care timelines, camp planning and accessibility settings. Clinical services, authentication, prescriptions, emergency dispatch and diagnostic AI are not connected. Enter synthetic details only.
+The prototype includes synthetic records, scan-assisted local registration, local demo drafts, optional Gemini-written report explanations, symptom referral guidance, fixed simulated microscopy outputs, report downloads, a simplified HbA/HbS inheritance calculator, a schematic village map, care timelines, camp planning and accessibility settings. Clinical services, patient authentication, prescriptions, emergency dispatch and diagnostic AI are not connected. Enter synthetic details only.
 
 Illustrations use lightweight CSS and SVG. The Leaflet map uses a schematic offline overlay; the optional Three.js / React Three Fiber views have lightweight 2D alternatives. IndexedDB stores synthetic demo drafts. The production service worker precaches the application shell, route chunks, fonts and educational audio after the first online visit. Storage is browser-local and unencrypted; no production clinical workflow is provided.
 
@@ -52,7 +52,9 @@ Browser checks use local Chrome. Run `npm run dev` on port 5173, then `npm run b
 
 Open `/#/blood-report`, use **Upload blood report** on Laboratory Reports, or open **Use a blood report** in registration's Medical history step. The Analysis Studio also links to this workflow. Signed-in roles can review reports; patient accounts only receive their own synthetic patient selection. Registration access remains exclusive to ASHA workers. In kiosk registration, general report downloads are disabled.
 
-Upload a consented synthetic PDF, JPG, PNG, WebP or TXT file (up to 10 MB; PDFs up to five pages). PDF.js 6.5 reads selectable PDF text locally; scanned pages and images use the existing bundled English Tesseract OCR. The reader extracts supported CBC and haemoglobin-fraction rows, not arbitrary document diagnoses. A demo PDF exercises the same reading pipeline. Files and raw text are kept only in temporary browser memory and are not uploaded to a server or saved in IndexedDB.
+Upload a consented synthetic PDF, JPG, PNG, WebP or TXT file (up to 10 MB; PDFs up to five pages). PDF.js 6.5 reads selectable PDF text locally. Scanned pages and images pass through bundled OpenCV.js 4.13.0 for grayscale conversion, noise reduction, adaptive thresholding and candidate text-region detection, then bundled English Tesseract OCR. The reader extracts supported CBC and haemoglobin-fraction rows, not arbitrary document diagnoses. A demo PDF exercises the same reading pipeline. Files and raw text are kept only in temporary browser memory and are not uploaded to a server or saved in IndexedDB.
+
+OpenCV runs in a temporary browser worker and is available offline after the initial production shell installation. The UI shows the actual processing engine and candidate text-region count. If processing fails, it explicitly shows original-image OCR; unreadable enhanced images can be retried with the original. This is document enhancement and text-region recognition, not a validated cell classifier or diagnosis model. The separate Analysis Studio microscopy output remains simulated. OpenCV runtime and license are under `public/opencv/`.
 
 Check/correct each result, unit and laboratory reference interval, remove conflicting duplicate results, and confirm both the values and patient match before generating. No reference limits are invented. Missing ranges remain unclassified, ambiguous comma-formatted numbers are not guessed, and invalid values or duplicate tests block generation. Editing inputs or selecting another patient clears the old generated draft. The patient's identity must be compared with the original document by the user; the app does not authenticate a laboratory or a patient from a report.
 
@@ -61,6 +63,16 @@ The **Generate diagnosis review draft** action creates a **Clinical interpretati
 Download PDF or text drafts in English or Telugu. PDFs render the local fonts into document sections so Telugu remains legible. The registration flow can copy an explicitly selected draft summary into Previous laboratory results notes; existing record saving and synthetic consent remain in place. The production service worker caches PDF.js's worker and the synthetic sample PDF for offline reading after shell installation. Browser checks cover text PDFs, scanned PDFs, image OCR, corrected/invalid/missing-range results, patient scoping, draft downloads, medical-history integration and Telugu/mobile layouts.
 
 PDF.js assets and Apache license notices are under `public/pdf/`; generated sample documents are under `public/reports/`. Source modules: `src/community/BloodReportReview.jsx`, `blood-report-data.js`, `blood-report-read.js` and `blood-report.css`.
+
+### Optional Gemini draft writing
+
+The blood-report page offers local draft writing and optional Gemini explanations in English or Telugu. A separate consent checkbox is required before sending reviewed numeric results, units, reference intervals and interface language to Google. Patient names, IDs, Aadhaar details, raw documents, OCR text, filenames and clinical notes are excluded. The original lab table and deterministic range comparisons remain visible. Gemini wording is labelled unverified and requiring clinician review in the page and downloaded reports. A failed request preserves the reviewed values; local generation remains a separate explicit choice.
+
+For local setup, copy `.env.example` to `.env.local`, set `GEMINI_API_KEY`, then restart `npm run dev` or `npm run preview`. Never use a `VITE_` variable for the key or place it in frontend code. Local environment files are ignored by Git. For the hosted private Site, set `GEMINI_API_KEY` as a secret runtime environment variable using Sites, then redeploy for the change to apply. `GEMINI_MODEL` optionally overrides the default `gemini-3.8-flash`. No key is included in this repository; without one the page explicitly disables Gemini. Model availability and project quota depend on the supplied Google account.
+
+`GET /api/gemini/status` returns readiness and model name only. `POST /api/gemini/review` uses a server-held key and accepts a narrow numeric schema with explicit consent. The hosted endpoint requires the Sites platform identity; the local adapter accepts only loopback clients. Same-origin checks, input/output validation, a 30-second upstream timeout and a best-effort per-instance limit of ten requests per minute apply. This limit is not a billing cap. Use the hosted private app when access from another device is needed. The application does not persist request payloads or log keys, but consenting to Gemini transfers those lab values to Google under the provider's policies.
+
+Run `node --test server/gemini.test.mjs` for backend validation and security checks. The browser suite exercises actual local OpenCV/OCR, offline processing, consent, cancellation and provider failures. Gemini browser responses and server upstream calls are mocked in tests; live Gemini generation remains unverified until a real server key is configured. The prototype's browser role checks remain demo-only and do not replace production clinical authorization.
 
 ## Community healthcare modules
 

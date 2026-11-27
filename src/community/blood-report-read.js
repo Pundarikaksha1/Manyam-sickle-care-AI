@@ -1,8 +1,9 @@
 import {parseBloodText} from './blood-report-data';
 import {createLocalOCR} from './aadhaar-ocr';
+import {preprocessImage} from './opencv-image';
 export async function readBloodDocument(file,{onProgress=()=>{},isActive=()=>true,onWorker=()=>{},onPDF=()=>{}}={}){
-  let worker,pdf,loading;
-  async function ocr(image){if(!isActive())throw Error('Reading cancelled.');if(!worker){worker=await createLocalOCR(percent=>onProgress('Reading report text locally…',percent));onWorker(worker);if(!isActive()){await worker.terminate();throw Error('Reading cancelled.')}}const result=await worker.recognize(image);return result.data.text}
+  let worker,pdf,loading;const processing=[];
+  async function ocr(image){if(!isActive())throw Error('Reading cancelled.');const enhanced=await preprocessImage(image,{isActive,onProgress:label=>onProgress(label,0)});processing.push(enhanced.processing);try{if(!worker){worker=await createLocalOCR(percent=>onProgress('Reading report text locally…',percent));onWorker(worker);if(!isActive()){await worker.terminate();throw Error('Reading cancelled.')}}const result=await worker.recognize(enhanced.image);if(!parseBloodText(result.data.text).length&&!enhanced.processing.fallback){const original=await worker.recognize(image);return original.data.text}return result.data.text}finally{enhanced.cleanup()}}
   try{
     if(file.type==='application/pdf'||/\.pdf$/i.test(file.name)){
       const lib=await import('pdfjs-dist');lib.GlobalWorkerOptions.workerSrc='/pdf/pdf.worker.min.mjs';
@@ -15,9 +16,9 @@ export async function readBloodDocument(file,{onProgress=()=>{},isActive=()=>tru
         if(!parseBloodText(text).length){const first=page.getViewport({scale:1});const scale=Math.min(2,1800/first.width,2400/first.height);const viewport=page.getViewport({scale});const canvas=document.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);try{await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;text=await ocr(canvas)}finally{canvas.width=0;canvas.height=0}}
         parts.push(text);page.cleanup();
       }
-      return {rows:parseBloodText(parts.join('\n')),pages:pdf.numPages};
+      return {rows:parseBloodText(parts.join('\n')),pages:pdf.numPages,processing};
     }
-    if(file.type==='text/plain')return {rows:parseBloodText(await file.text()),pages:1};
-    return {rows:parseBloodText(await ocr(file)),pages:1};
+    if(file.type==='text/plain')return {rows:parseBloodText(await file.text()),pages:1,processing};
+    return {rows:parseBloodText(await ocr(file)),pages:1,processing};
   }finally{if(worker)await worker.terminate().catch(()=>{});if(loading)await loading.destroy().catch(()=>{})}
 }

@@ -6,3 +6,9 @@ artifacts/
 test-results/
 playwright-report/
 outputs/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+server/asset-manifest.generated.mjs
