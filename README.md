@@ -6,9 +6,9 @@ Run `npm install`, then `npm run dev`. Use `npm run build` for a static producti
 
 The prototype includes synthetic records, in-memory registration, local demo drafts, symptom referral guidance, fixed simulated image-analysis outputs, report downloads, a simplified HbA/HbS inheritance calculator, a schematic village map, care timelines, camp planning and accessibility settings. Clinical services, authentication, prescriptions, emergency dispatch and real AI are not connected. Enter synthetic details only.
 
-Illustrations use lightweight CSS and SVG. The Leaflet map uses a schematic offline overlay; the optional Three.js / React Three Fiber cell lab has a lightweight 2D alternative. IndexedDB stores synthetic demo drafts. A service worker caches visited application assets. No GIS tiles, camera hardware integration, encrypted database or production clinical workflow is provided.
+Illustrations use lightweight CSS and SVG. The Leaflet map uses a schematic offline overlay; the optional Three.js / React Three Fiber views have lightweight 2D alternatives. IndexedDB stores synthetic demo drafts. The production service worker precaches the application shell, route chunks, fonts and educational audio after the first online visit. Storage is browser-local and unencrypted; no production clinical workflow is provided.
 
-English and Telugu are available through the language selector on the landing page, role logins and workspace, including mobile. The selection persists on this device. Shared translations live in `src/locales/te.js` and are applied through the locale context in `src/i18n.jsx`. Form option values, patient IDs and credentials remain stable when language changes. Telugu fonts are bundled locally. Reports and accessible labels use the selected language. Names, IDs, email addresses and clinical abbreviations remain unchanged. Telugu audio requires a Telugu speech voice on the device; an explicit message appears when unavailable.
+English and Telugu are available through the language selector on the landing page, role logins and workspace, including mobile. The selection persists on this device. Shared translations live in `src/locales/te.js` and `src/locales/community-te.js` and use the locale context in `src/i18n.jsx`. Form values, patient IDs and credentials remain stable when language changes. Telugu fonts and community-module prerecorded instructions are bundled locally. Older education speech features use installed device voices and show an explicit message when unavailable. Names, IDs, email addresses and clinical abbreviations remain unchanged.
 
 ## Role logins
 
@@ -28,7 +28,39 @@ All roles can access education, genetics, emergency information and their sessio
 
 These are browser-only demonstration checks. Credentials and synthetic data are included in the frontend bundle, and session storage can be edited by the user. This is not a security boundary for real patient data. Production use requires server authentication and authorization on every data request. No passwords are saved in browser storage.
 
-Browser checks: `npx playwright test` (uses local Chrome, with Vite running on port 5173).
+Browser checks use local Chrome. Run `npm run dev` on port 5173, then `npm run build` and `npm run preview` on port 4173 in separate terminals. Run `npx playwright test` for the existing workflows, new modules, Telugu/mobile layouts and production offline tests.
+
+## Community healthcare expansion
+
+The **Community Healthcare** sidebar group opens all five modules without changing earlier routes. A persistent accessibility control is also available on the landing page, login pages and workspace.
+
+| Module | Route | Implemented workflows |
+| --- | --- | --- |
+| Zero-Reading Mode | `/#/accessibility` | Eight picture cards, explicit confirmation, local English/Telugu audio, replay/stop/volume, optional browser speech recognition, regional guidance packs and existing-prescription reminder notes |
+| Manyam LifeMap | `/#/lifemap` | Six synthetic village cohorts, searchable status filters, terrain/boundary/road/facility/camp layers, village statistics, charts, fullscreen, optional 3D and staff camp scheduling |
+| Emergency Health Card | `/#/health-card` | Consented synthetic card generation, front/back preview, English/Telugu card formats, PNG/PDF/print, reference-only QR scanning, lost-card reporting and version regeneration |
+| Interactive Pain Map | `/#/pain-map` | Front/back SVG maps, multiple regions, per-region scores, duration/frequency/notes, offline drafts, history charts, editable episodes, mock clinician review and summary downloads |
+| Manyam Health Kiosk | `/#/health-kiosk` | Ten large service tiles, assisted registration, appointment requests/tokens/status, QR/card lookup, card printing, assistance requests, pain recording and education |
+
+Kiosk subroutes include `/register`, `/appointments`, `/scan`, `/assistance`, `/status`, `/pain`, `/education` and `/emergency`. Kiosk identity uses the explicitly displayed **demo code `246810`**, never a real verification service. Staff assistance sign-in uses the same synthetic accounts above. After 180 seconds of inactivity (with a 30-second warning), ending a session or leaving kiosk mode, temporary identity, form state and staff sign-in clear. The next visitor cannot see the preceding session's card or drafts. Completed synthetic queues remain in IndexedDB for demonstration staff workflows.
+
+Registration links to card generation; screening links to pain recording; monitoring embeds the selected patient's pain history; the existing village map links to LifeMap; LifeMap camps appear in the original camp management screen. Patient accounts remain scoped to their own synthetic record. Public visitors see a generic health-card layout and cannot export patient cards.
+
+### Offline behavior and privacy
+
+The `manyam-community-demo` IndexedDB database stores synthetic registrations, appointment requests, pain episodes, card versions, camps, statistics updates, guidance packs and reminder notes. IDs remain stable during submission retries. The pending indicator and manual retry perform **local mock synchronization only**; no backend receives these records. The original registration draft database remains intact.
+
+Use the production build over HTTPS or localhost for service workers, camera access and fullscreen support. Wait for the initial online shell installation before disconnecting. Audio, fonts, schematic maps, route modules and card previews then work offline. The optional OpenStreetMap view needs a network and shows regional context only; synthetic village markers stay on the clearly labelled schematic. Browser storage limits, private browsing and denied permissions can prevent persistence or camera access; manual QR-reference entry and picture navigation remain available.
+
+QR payloads use `MANYAM-DEMO:<synthetic-patient-id>:<card-version>` and contain no clinical details. Lost or superseded versions fail the demonstration scanner check. Sensitive card details require staff configuration plus explicit print consent. Kiosks display only the front card after a simulated identity step, and disable general patient-data downloads. This frontend is not suitable for real medical or genetic records; production use needs reviewed secure storage, server-side authentication/authorization, audit logging and clinical governance.
+
+All bookings, referrals, review states, map updates, emergency/contact actions and card verification remain clearly labelled simulations. No healthcare worker is contacted, no medicine/dose is recommended, and no emergency dispatch occurs. Pain guidance links to the [NHLBI sickle-cell symptom guidance](https://www.nhlbi.nih.gov/health/sickle-cell-disease/symptoms) and directs users to their clinician's emergency plan; pain scores never generate a diagnosis.
+
+### Audio and localization
+
+`public/audio/transcripts.json` contains 13 short instruction scripts in English and Telugu, with 26 matching MP3 files. Static scripts were synthesized using Google Translate TTS during development; playback reads the bundled files and sends no patient text to a speech service. Regional packs support a local recording (up to 2 MB) and instructions; local speakers should review these before use. Regional packs change spoken guidance, while interface languages remain English/Telugu. Browser speech recognition is optional, permission-dependent and may use the browser vendor's network service. It only selects a service for confirmation.
+
+Source modules live in `src/community/`; shared providers, cards, scanners, maps, touch components, session management and storage are reusable. `vite.config.js` generates the production service worker's asset list. Development mode intentionally does not register a service worker.
 
 ## Brand assets
 

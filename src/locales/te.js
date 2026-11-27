@@ -1,5 +1,6 @@
+import {communityTe} from './community-te';
 // English source phrases are keys. IDs, credentials and stored form values are never translated.
-export const te={
+export const te={...communityTe,
   'Simulated Analysis — Not a Medical Diagnosis':'నమూనా విశ్లేషణ — వైద్య నిర్ధారణ కాదు',
   'Overview':'అవలోకనం','Patient Registration':'రోగి నమోదు','Sickle Cell Screening':'సికిల్ సెల్ స్క్రీనింగ్','AI Blood Cell Analysis':'AI రక్తకణ విశ్లేషణ','Laboratory Reports':'ప్రయోగశాల నివేదికలు','Genetic Counselling':'జన్యు సలహా','Village Health Map':'గ్రామ ఆరోగ్య పటం','Patient Monitoring':'రోగి పర్యవేక్షణ','Medical Camps':'వైద్య శిబిరాలు','Emergency Assistance':'అత్యవసర సహాయం','Awareness Centre':'అవగాహన కేంద్రం','Settings':'సెట్టింగులు',
   'ASHA worker':'ఆశా కార్యకర్త','Doctor':'వైద్యులు','Laboratory technician':'ప్రయోగశాల సాంకేతిక నిపుణులు','Patient':'రోగి','Administrator':'నిర్వాహకులు','Community care':'సామాజిక ఆరోగ్య సేవ','Clinical workspace':'వైద్య కార్యస్థలం','Laboratory workspace':'ప్రయోగశాల కార్యస్థలం','Your care space':'మీ ఆరోగ్య వేదిక','Programme oversight':'కార్యక్రమ పర్యవేక్షణ',

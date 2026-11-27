@@ -7,7 +7,7 @@ import './login-split.css';
 import LoginScene from './LoginScene';
 import Brand from './Brand';
 import { LanguageSelect } from './i18n';
-const common = ['/dashboard', '/awareness', '/genetics', '/emergency', '/settings'];
+const common = ['/dashboard', '/awareness', '/genetics', '/emergency', '/settings', '/accessibility', '/lifemap', '/health-card', '/pain-map', '/health-kiosk'];
 export const roles = [{
   id: 'asha',
   name: 'ASHA worker',
@@ -144,7 +144,7 @@ export function AuthProvider({
 export function canAccess(role, path) {
   return Boolean(role?.paths.includes(path));
 }
-export const publicPaths = ['/awareness', '/genetics', '/emergency'];
+export const publicPaths = ['/awareness', '/genetics', '/emergency','/accessibility','/lifemap','/health-card','/pain-map','/health-kiosk'];
 export function AccessGate({
   children
 }) {
@@ -155,7 +155,7 @@ export function AccessGate({
       role
     } = useAuth(),
     location = useLocation();
-  if (publicPaths.includes(location.pathname)) return children;
+  if (publicPaths.includes(location.pathname)||location.pathname.startsWith('/health-kiosk/')) return children;
   if (!role) return <Navigate to="/login" state={{
     from: location.pathname
   }} replace />;
