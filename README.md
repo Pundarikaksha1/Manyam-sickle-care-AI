@@ -29,3 +29,18 @@ All roles can access education, genetics, emergency information and their sessio
 These are browser-only demonstration checks. Credentials and synthetic data are included in the frontend bundle, and session storage can be edited by the user. This is not a security boundary for real patient data. Production use requires server authentication and authorization on every data request. No passwords are saved in browser storage.
 
 Browser checks: `npx playwright test` (uses local Chrome, with Vite running on port 5173).
+
+## Brand assets
+
+The Manyam logo combines a teal blood-drop outline and a ruby crescent-shaped cell. `src/Brand.jsx` shares the emblem and accessible text wordmark across the landing page, workspace, health-card preview and all role logins. The browser favicon and installable-app icons use the same symbol.
+
+Downloadable transparent files in `public/brand/`:
+
+- `manyam-logo-primary.png` / `.svg`: navy wordmark for light backgrounds.
+- `manyam-logo-white.png` / `.svg`: white wordmark for dark backgrounds.
+- `manyam-emblem.png`: original generated symbol; `manyam-emblem.webp` is the lightweight website version.
+- `manyam-icon-64.png`, `manyam-icon-192.png`, `manyam-icon-512.png`: favicon and app icons.
+
+The SVG lockups embed the raster symbol with live text; they are not traced vector masters. The emblem was created with the built-in image generation tool. Exported sizes preserve transparency. Final generation prompt:
+
+> Design one premium standalone healthcare brand emblem for Manyam SickleCare AI, a community sickle-cell screening and care platform serving tribal communities in India. Deliver ONLY the symbol, NO letters, NO words, NO typography. A highly refined flat vector-style emblem built from just two bold flowing shapes: a medical teal (#14B8A6) ribbon forms a clean upward-pointing blood droplet silhouette; a ruby red (#DC2626) crescent-shaped red blood cell is nested naturally within the lower interior of the droplet. Carefully balanced organic curves, generous clean negative space, calm trustworthy modern healthcare identity, distinctive compact silhouette, legible at favicon sizes. Think sophisticated medical research foundation logo, not a generic clipart blood drop. Two solid brand colors only, no gradients, no shadows, no 3D, no mockup, no badge container, no medical cross, no decorative circuitry. Square composition with emblem occupying about 85 percent of canvas and equal clean margins. True transparent background with alpha, suitable on navy and white websites.

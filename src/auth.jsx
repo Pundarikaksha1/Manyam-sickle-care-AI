@@ -5,6 +5,7 @@ import { Activity, Calendar, Check, ChevronRight, Droplets, Eye, EyeOff, Heart, 
 import './auth.css';
 import './login-split.css';
 import LoginScene from './LoginScene';
+import Brand from './Brand';
 import { LanguageSelect } from './i18n';
 const common = ['/dashboard', '/awareness', '/genetics', '/emergency', '/settings'];
 export const roles = [{
@@ -161,9 +162,6 @@ export function AccessGate({
   if (!canAccess(role, location.pathname)) return <section className="card access-denied"><LockKeyhole size={36} /><h1>{translateUI("This page isn’t available to your role.")}</h1><p>{translateUI("You’re signed in as ")}{translateUI(role.name)}{translateUI(". Choose a page from your workspace navigation.")}</p><Link className="btn" to="/dashboard">{translateUI("Return to my dashboard")}</Link></section>;
   return children;
 }
-function LoginBrand() {
-  return <Link className="brand" to="/"><span className="brand-icon"><Droplets size={25} /></span><span>Manyam<span className="brand-sub">SICKLECARE <b>AI</b></span></span></Link>;
-}
 export function LoginEntry(){const location=useLocation();return <Navigate to="/login/asha" state={location.state} replace/>;}
 export function RoleLogin() {
   const {
@@ -202,7 +200,7 @@ export function RoleLogin() {
   };
   return <div className="role-login" data-role={role.id} style={{
     '--role-accent': role.color
-  }}><aside className="login-story"><LoginBrand /><div className="login-story-content"><span className="login-role-badge"><role.icon size={17} />{translateUI(role.short)}</span><h1>{translateUI(role.title)}</h1><p>{translateUI(role.description)}</p><LoginScene role={role}/><ul>{translateUI(role.actions.map(([name]) => <li key={name}><Check size={17} />{translateUI(name)}</li>))}</ul></div><small>{translateUI("Early Screening. Timely Care. Healthier Tribal Communities.")}</small></aside><main className="login-form-side"><div className="login-language-row"><LanguageSelect /><Link className="back-to-roles" to="/">{translateUI("Back to home")}</Link></div><nav className="login-role-switcher" aria-label={translateUI('Choose a different role')}>{roles.map(option=><Link key={option.id} to={'/login/'+option.id} state={location.state} className={role.id===option.id?'active':''} aria-current={role.id===option.id?'page':undefined} aria-label={translateUI(option.name)+' '+translateUI('login')} title={translateUI(option.name)} style={{'--role-accent':option.color}}><option.icon size={18}/></Link>)}</nav><div className="login-form-content"><span className="role-choice-icon"><role.icon size={28} /></span><span className="eyebrow teal">{translateUI("MANYAM SICKLECARE AI")}</span><h2>{translateUI(role.name)}{translateUI(" login")}</h2><p>{translateUI("Welcome to your ")}{translateUI(role.short.toLowerCase())}{translateUI(".")}</p><form onSubmit={submit}><label className="field"><span>{translateUI(role.label)}</span><input name="identity" autoComplete="username" type={role.id === 'patient' ? 'text' : 'email'} placeholder={translateUI(role.identity)} value={identity} required onChange={e => {
+  }}><aside className="login-story"><Brand /><div className="login-story-content"><span className="login-role-badge"><role.icon size={17} />{translateUI(role.short)}</span><h1>{translateUI(role.title)}</h1><p>{translateUI(role.description)}</p><LoginScene role={role}/><ul>{translateUI(role.actions.map(([name]) => <li key={name}><Check size={17} />{translateUI(name)}</li>))}</ul></div><small>{translateUI("Early Screening. Timely Care. Healthier Tribal Communities.")}</small></aside><main className="login-form-side"><div className="login-language-row"><LanguageSelect /><Link className="back-to-roles" to="/">{translateUI("Back to home")}</Link></div><nav className="login-role-switcher" aria-label={translateUI('Choose a different role')}>{roles.map(option=><Link key={option.id} to={'/login/'+option.id} state={location.state} className={role.id===option.id?'active':''} aria-current={role.id===option.id?'page':undefined} aria-label={translateUI(option.name)+' '+translateUI('login')} title={translateUI(option.name)} style={{'--role-accent':option.color}}><option.icon size={18}/></Link>)}</nav><div className="login-form-content"><span className="role-choice-icon"><role.icon size={28} /></span><span className="eyebrow teal">{translateUI("MANYAM SICKLECARE AI")}</span><h2>{translateUI(role.name)}{translateUI(" login")}</h2><p>{translateUI("Welcome to your ")}{translateUI(role.short.toLowerCase())}{translateUI(".")}</p><form onSubmit={submit}><label className="field"><span>{translateUI(role.label)}</span><input name="identity" autoComplete="username" type={role.id === 'patient' ? 'text' : 'email'} placeholder={translateUI(role.identity)} value={identity} required onChange={e => {
               setIdentity(e.target.value);
               setError('');
             }} /></label><label className="field"><span>{translateUI("Demo password")}</span><div className="password-field"><input name="password" autoComplete="current-password" type={visible ? 'text' : 'password'} value={password} required onChange={e => {

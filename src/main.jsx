@@ -15,6 +15,7 @@ import '@fontsource/manrope/800.css';
 import '@fontsource/noto-sans-telugu/400.css';
 import './style.css';
 import './locales/locale.css';
+import Brand from './Brand';
 import { LocaleProvider, LanguageSelect } from './i18n';
 import '@fontsource/noto-sans-telugu/500.css';
 import '@fontsource/noto-sans-telugu/600.css';
@@ -27,9 +28,6 @@ const RegionalMap = React.lazy(() => import('./RegionalMap'));
 const Ctx = createContext();
 const useApp = () => useContext(Ctx);
 const nav = [['Overview', '/dashboard', LayoutDashboard], ['Patient Registration', '/registration', Users], ['Sickle Cell Screening', '/screening', HeartPulse], ['AI Blood Cell Analysis', '/analysis', Microscope], ['Laboratory Reports', '/reports', FileText], ['Genetic Counselling', '/genetics', Dna], ['Village Health Map', '/map', MapPin], ['Patient Monitoring', '/monitoring', Activity], ['Medical Camps', '/camps', Calendar], ['Emergency Assistance', '/emergency', Heart], ['Awareness Centre', '/awareness', Globe], ['Settings', '/settings', Settings]];
-function Brand() {
-  return <Link className="brand" to="/"><span className="brand-icon"><Droplets size={25} /></span><span>Manyam<span className="brand-sub">SICKLECARE <b>AI</b></span></span></Link>;
-}
 function Button({
   children,
   onClick,
