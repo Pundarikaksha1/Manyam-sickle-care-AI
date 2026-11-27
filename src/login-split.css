@@ -24,10 +24,10 @@
 .role-login .login-form-content .field input{height:48px;font-size:.9rem;border-radius:8px}
 .role-login .login-submit{background:var(--role-accent);border-radius:8px;font-size:.85rem;padding:14px;box-shadow:0 5px 15px color-mix(in srgb,var(--role-accent) 15%,transparent)}
 .role-login .login-submit:hover{background:color-mix(in srgb,var(--role-accent) 85%,#0a1b2c)}
-.role-login .demo-account{padding:14px;margin-top:23px;font-size:.7rem;border-radius:8px}
-.role-login .demo-account>div{gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.role-login .demo-account button{font-size:.7rem;padding:4px 0}
-.role-login .demo-account p,.role-login .demo-account code{font-size:.7rem}
+.role-login .sample-account{padding:14px;margin-top:23px;font-size:.7rem;border-radius:8px}
+.role-login .sample-account>div{gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.role-login .sample-account button{font-size:.7rem;padding:4px 0}
+.role-login .sample-account p,.role-login .sample-account code{font-size:.7rem}
 .role-login .login-form-content>.auth-disclaimer{font-size:.65rem;line-height:1.9;margin:18px 0 0}
 .role-login .login-form-side>footer{font-size:.65rem;line-height:1.8}
 .login-role-switcher{display:flex;gap:6px;align-items:center;border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:6px;align-self:center;max-width:100%;flex-wrap:wrap;justify-content:center}

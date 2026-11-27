@@ -37,7 +37,7 @@ export function parseAadhaarText(raw) {
   const text=lines.join('\n');const birthMatch=text.match(/(?:date\s*of\s*birth|d[o0]b|year\s*of\s*birth|y[o0]b)\s*[:.-]?\s*(\d{1,2}[/-]\d{1,2}[/-]\d{4}|\d{4}-\d{2}-\d{2}|\d{4})/i);
   const labelled=text.match(/(?:^|\n)\s*(?:name|full\s*name)\s*[:.-]\s*([A-Za-z][A-Za-z .'-]{2,79})/i);
   const birthIndex=lines.findIndex(l=>/(?:birth|d[o0]b|y[o0]b)/i.test(l));
-  const excluded=/government|india|authority|identification|aadhaar|document|demo.*card|not a|female|male|address|enrol|issue|download|unique|scan|year|birth|name|help|www|resident|VID/i;
+  const excluded=/government|india|authority|identification|aadhaar|document|sample.*card|not a|female|male|address|enrol|issue|download|unique|scan|year|birth|name|help|www|resident|VID/i;
   const candidates=(birthIndex>=0?lines.slice(Math.max(0,birthIndex-4),birthIndex).reverse():[]).filter(l=>/^[A-Za-z][A-Za-z .'-]{2,79}$/.test(l)&&!excluded.test(l));
   const name=labelled?.[1]?.trim()||candidates[0]||'';
   const gender=/\bfemale\b/i.test(text)?'Female':/\bmale\b/i.test(text)?'Male':/\b(?:transgender|other)\b/i.test(text)?'Other':'';

@@ -23,5 +23,5 @@ export default function RegionalMap({
       weight: 2
     }} eventHandlers={{
       click: () => onSelect(v)
-    }}><Popup><b>{translateUI(v.name)}</b><br />{translateUI(v.coverage)}{translateUI("% demo coverage")}<br />{translateUI("Aggregated synthetic records only")}</Popup></CircleMarker>))}</MapContainer>;
+    }}><Popup><b>{translateUI(v.name)}</b><br />{translateUI(v.coverage)}{translateUI("% sample coverage")}<br />{translateUI("Aggregated synthetic records only")}</Popup></CircleMarker>))}</MapContainer>;
 }

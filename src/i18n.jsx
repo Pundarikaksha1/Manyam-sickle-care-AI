@@ -11,16 +11,16 @@ export function translate(value,language){
   if(!translated){
     const welcome=text.match(/^Welcome to your (.+) workspace\.$/i);
     const view=text.match(/^View (.+)$/);
-    const patient=text.match(/^Your demo patient ID is (MS-\d+)\. Only your own synthetic report is shown in this workspace\.$/);
+    const patient=text.match(/^Your patient ID is (MS-\d+)\. Only your own synthetic report is shown in this workspace\.$/);
     const count=text.match(/^(\d+) (selected|registrations|years|yrs)$/);
     const roleName=te[welcome?.[1]]||normalized.get(welcome?.[1]?.toLowerCase());
     if(welcome&&roleName)translated=`మీ ${roleName} కార్యస్థలానికి స్వాగతం.`;
-    else if(patient)translated=`మీ డెమో రోగి గుర్తింపు ${patient[1]}. ఇక్కడ మీ నమూనా నివేదిక మాత్రమే కనిపిస్తుంది.`;
+    else if(patient)translated=`మీ నమూనా రోగి గుర్తింపు ${patient[1]}. ఇక్కడ మీ నమూనా నివేదిక మాత్రమే కనిపిస్తుంది.`;
     else if(count)translated=`${count[1]} ${te[count[2]]||count[2]}`;
     else if(view)translated=`${view[1]} వివరాలు చూడండి`;
     else if(text.includes(' · '))translated=text.split(' · ').map(part=>translate(part,language)).join(' · ');
-    else if(text.startsWith('Sample DEMO-'))translated=text.replace('Sample ','నమూనా ');
-    else if(text.startsWith('Demo care plan updated for '))translated=text.replace('Demo care plan updated for ','డెమో సంరక్షణ ప్రణాళిక నవీకరించబడింది: ');
+    else if(text.startsWith('Sample SAMPLE-'))translated=text.replace('Sample ','నమూనా ');
+    else if(text.startsWith('Care plan updated for '))translated=text.replace('Care plan updated for ','నమూనా సంరక్షణ ప్రణాళిక నవీకరించబడింది: ');
   }
   return translated?value.replace(text,translated):value;
 }
