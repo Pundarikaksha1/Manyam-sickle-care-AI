@@ -13,9 +13,9 @@ for(const roleId of ['asha','doctor','lab','patient','admin']) {
     await expect(page.locator('.community-page a[href="#/registration"]')).toHaveCount(allowed?1:0);
     await page.goto('/#/registration');
     if(allowed) {
-      await expect(page.getByLabel('Patient name',{exact:true})).toBeVisible();
+      await expect(page.getByRole('button',{name:'Upload Aadhaar image',exact:true})).toBeVisible();
       await page.reload();
-      await expect(page.getByLabel('Patient name',{exact:true})).toBeVisible();
+      await expect(page.getByRole('button',{name:'Upload Aadhaar image',exact:true})).toBeVisible();
     } else {
       await expect(page.getByRole('heading',{name:'This page isn’t available to your role.'})).toBeVisible();
       await expect(page.getByLabel('Patient name',{exact:true})).toHaveCount(0);

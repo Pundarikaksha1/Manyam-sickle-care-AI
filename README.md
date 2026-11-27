@@ -4,7 +4,7 @@ React + Vite frontend prototype for community screening and care coordination.
 
 Run `npm install`, then `npm run dev`. Use `npm run build` for a static production bundle in `dist`.
 
-The prototype includes synthetic records, in-memory registration, local demo drafts, symptom referral guidance, fixed simulated image-analysis outputs, report downloads, a simplified HbA/HbS inheritance calculator, a schematic village map, care timelines, camp planning and accessibility settings. Clinical services, authentication, prescriptions, emergency dispatch and real AI are not connected. Enter synthetic details only.
+The prototype includes synthetic records, scan-assisted local registration, local demo drafts, symptom referral guidance, fixed simulated image-analysis outputs, report downloads, a simplified HbA/HbS inheritance calculator, a schematic village map, care timelines, camp planning and accessibility settings. Clinical services, authentication, prescriptions, emergency dispatch and diagnostic AI are not connected. Enter synthetic details only.
 
 Illustrations use lightweight CSS and SVG. The Leaflet map uses a schematic offline overlay; the optional Three.js / React Three Fiber views have lightweight 2D alternatives. IndexedDB stores synthetic demo drafts. The production service worker precaches the application shell, route chunks, fonts and educational audio after the first online visit. Storage is browser-local and unencrypted; no production clinical workflow is provided.
 
@@ -25,6 +25,20 @@ Each login uses equal desktop split panels: a dark role-specific preview on the 
 | Administrator | `/#/login/admin` | `admin@manyam.demo` | Programme oversight and demonstration modules except patient registration |
 
 Workspace Patient Registration is exclusive to ASHA workers. Its dashboard action, sidebar entry and related workspace links are hidden for other roles, and direct visits to `/#/registration` show an access message. The separate public kiosk demonstration retains its assisted registration workflow.
+
+## Aadhaar scan registration
+
+Manual patient identity entry has been replaced in both the ASHA registration page and kiosk registration. Obtain scan consent, use **Scan with camera** or **Upload Aadhaar image**, review the read-only extracted demographics, add optional clinical notes, and confirm the review/registration consent. Incorrect or missing identity fields require a clearer scan. The address side can be scanned to add address fields; another name or conflicting birth date is rejected. A synthetic sample card exercises the same image-decoding path through **Try a synthetic demo scan**.
+
+The browser first tries a legacy `PrintLetterBarcodeData` demographic QR and then uses bundled Tesseract.js 7 English OCR for the printed card text. English names, dates of birth (or birth year), gender and available address fields populate automatically; missing address fields remain explicitly unavailable. Year-only birth details produce an estimated age. The English and Telugu interface shares the same extraction data. Use clear JPG/PNG/WebP card images up to 10 MB; PDFs are not accepted.
+
+**Extraction is not Aadhaar authentication.** Modern Secure QR signatures, UIDAI identity verification, e-KYC and government API access are not implemented. For those QR formats, scan the full card front so OCR can read printed text; a QR-only crop may not supply readable demographics. Follow [UIDAI's official QR reader guidance](https://uidai.gov.in/hi/qr-code-reader) for identity verification. The UI and stored records explicitly mark the extraction as unverified.
+
+OCR workers, language model and core files are served locally from `public/ocr/`, with no document upload to an OCR service. Images, raw QR contents, Aadhaar numbers, biometrics and QR photographs are not saved in patient records or drafts. Only a whitelist of reviewed demographic fields and optional clinical notes enters the local synthetic registration queue. The original image and OCR text remain temporary browser memory; camera streams and OCR workers are stopped after reading, cancellation, navigation and kiosk reset. Registration queues use stable IDs to prevent double-click duplication. Drafts require a new review and consent after restoration; older manual-entry drafts cannot populate the new scan flow.
+
+The production service worker also precaches the OCR runtime/model and demo card, enabling actual local OCR offline after the initial online installation. Browser storage remains a demonstration store and is not appropriate for real Aadhaar-linked medical records. Production registration requires secure record storage, server authorization and an appropriate UIDAI-supported verification integration.
+
+OCR runtime: [Tesseract.js](https://github.com/naptha/tesseract.js), Tesseract.js Core 7.0.0; English fast model downloaded from `https://tessdata.projectnaptha.com/4.0.0_fast/eng.traineddata.gz`. Bundled license notices are in `public/ocr/`. `public/registration/demo-card.svg` is a code-generated synthetic test document, labelled as not a government document, with an invalid all-zero example ID inside its test QR; it is never presented as an Aadhaar identity.
 
 All roles can access education, genetics, emergency information and their session settings. Education, genetics and emergency information are also accessible without signing in. Workspace URLs require a demo session, and unavailable pages show an access message. Sessions survive a reload in the same tab, expire after the selected duration and clear on sign-out. Patient views receive only the matching synthetic record.
 

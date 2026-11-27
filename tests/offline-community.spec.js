@@ -33,3 +33,25 @@ test('production shell opens unvisited modules offline, plays local audio and pr
   await expect(page.getByRole('button',{name:'Retry demo sync',exact:true})).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test('Aadhaar image OCR and scanned drafts work without a network after shell installation',async({page,context})=>{
+  test.setTimeout(90000);
+  await page.addInitScript(()=>sessionStorage.setItem('manyam-demo-session',JSON.stringify({roleId:'asha',expiresAt:Date.now()+3600000})));
+  await page.goto('/');
+  await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}))});
+  await context.setOffline(true);
+  await page.goto('/#/registration');
+  const data=await page.evaluate(async()=>{
+    const svg=(await(await fetch('/registration/demo-card.svg')).text()).replace(/<g id="demo-qr"[\s\S]*?<\/g>/,'');
+    const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+    try{const image=new Image();image.src=url;await image.decode();const canvas=document.createElement('canvas');canvas.width=1400;canvas.height=900;canvas.getContext('2d').drawImage(image,0,0);return canvas.toDataURL('image/png').split(',')[1]}finally{URL.revokeObjectURL(url)}
+  });
+  await page.getByRole('checkbox',{name:'I have the card holder’s consent to read this document on this device.'}).check();
+  await page.getByLabel('Aadhaar card image',{exact:true}).setInputFiles({name:'synthetic-offline-front.png',mimeType:'image/png',buffer:Buffer.from(data,'base64')});
+  await expect(page.locator('.aadhaar-details')).toContainText('Demo Anitha Rao',{timeout:60000});
+  await page.getByRole('button',{name:'Save demo draft',exact:true}).click();
+  await expect(page.getByRole('status').last()).toContainText('saved offline');
+  await page.reload();await page.getByRole('button',{name:'Restore saved draft',exact:true}).click();
+  await expect(page.locator('.aadhaar-details')).toContainText('Demo Anitha Rao');
+  await expect(page.getByLabel('Patient name',{exact:true})).toHaveCount(0);
+});

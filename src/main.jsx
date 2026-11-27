@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { HashRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
 import { Activity, ArrowUpRight, Bell, Calendar, Check, ChevronRight, ChevronDown, ClipboardList, Dna, Download, Droplets, FileText, Globe, Heart, HeartPulse, LayoutDashboard, MapPin, Menu, Microscope, Moon, Plus, Search, Settings, ShieldCheck, Stethoscope, Sun, Users, Volume2, Wifi, WifiOff, X, ZoomIn, ZoomOut, Upload, Play, Pause, Phone, LogOut, Maximize, CheckCircle2, SlidersHorizontal } from 'lucide-react';
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, CartesianGrid, PieChart, Pie, Cell } from 'recharts';
-import { patients as initialPatients, villages, trend, symptoms, download, demoService } from './data';
+import { patients as initialPatients, villages, trend, symptoms, download } from './data';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
@@ -33,7 +33,7 @@ import '@fontsource/noto-sans-telugu/600.css';
 import '@fontsource/noto-sans-telugu/700.css';
 import { AuthProvider, useAuth, LoginEntry, RoleLogin, AccessGate, RoleDashboard, SessionDetails, canAccess, publicPaths } from './auth';
 import { motion, MotionConfig } from 'framer-motion';
-import { saveDraft, loadDraft, clearDraft } from './offline';
+const Registration = React.lazy(() => import('./community/AadhaarRegistration'));
 const CellLab = React.lazy(() => import('./CellLab'));
 const RegionalMap = React.lazy(() => import('./RegionalMap'));
 const nav = [['Overview', '/dashboard', LayoutDashboard], ['Patient Registration', '/registration', Users], ['Sickle Cell Screening', '/screening', HeartPulse], ['AI Blood Cell Analysis', '/analysis', Microscope], ['Laboratory Reports', '/reports', FileText], ['Genetic Counselling', '/genetics', Dna], ['Village Health Map', '/map', MapPin], ['Patient Monitoring', '/monitoring', Activity], ['Medical Camps', '/camps', Calendar], ['Emergency Assistance', '/emergency', Heart], ['Awareness Centre', '/awareness', Globe], ['Settings', '/settings', Settings]];
@@ -273,66 +273,6 @@ function Field({
     tr: translateUI, locale: uiLocale
   } = useI18n();
   return <label className="field"><span>{translateUI(label)}</span>{React.isValidElement(children) ? React.cloneElement(children,{'aria-label':translateUI(label)}) : <input {...props} aria-label={translateUI(label)} />}</label>;
-}
-function Registration() {
-  const {
-    tr: translateUI, locale: uiLocale
-  } = useI18n();
-  const {
-    notify,
-    setRecords
-  } = useApp();
-  const [step, setStep] = useState(0),
-    [form, setForm] = useState({
-      name: '',
-      age: '',
-      gender: 'Female',
-      village: 'Araku',
-      mandal: 'Araku Valley',
-      district: 'Alluri Sitharama Raju',
-      consent: false
-    }),
-    [done, setDone] = useState(null),
-    [busy, setBusy] = useState(false);
-  const update = (k, v) => setForm({
-    ...form,
-    [k]: v
-  });
-  async function submit(e) {
-    e.preventDefault();
-    if (step < 2) {
-      setStep(step + 1);
-      return;
-    }
-    if (!form.consent) return;
-    setBusy(true);
-    const r = await demoService.save({
-      ...form,
-      status: 'Registered'
-    });
-    setRecords(p => [...p, r]);
-    setDone(r);
-    setBusy(false);
-    notify('Synthetic patient record created');
-  }
-  function draft() {
-    if (!form.name.startsWith('Demo ')) {
-      notify('Use a name beginning with “Demo ” for locally saved synthetic records.');
-      return;
-    }
-    saveDraft(form).then(() => notify('Demo draft saved offline on this device')).catch(() => notify('Device storage is unavailable. Keep this tab open.'));
-  }
-  return <><Heading title={translateUI("A new journey of care.")} description={translateUI("Register a synthetic patient in three simple steps.")} /><div className="notice"><ShieldCheck size={18} />{translateUI(" Use invented details only. This prototype does not protect real health information.")}</div>{translateUI(done ? <Card className="success-screen"><CheckCircle2 size={52} /><h2>{translateUI("Registration complete")}</h2><p>{translateUI(done.name)}{translateUI(" · ")}{translateUI(done.id)}</p><div className="health-card"><Brand /><h3>{translateUI("Demonstration health card")}</h3><strong>{translateUI(done.id)}</strong><p>{translateUI(done.village)}{translateUI(" · ")}{translateUI(done.age)}{translateUI(" years")}</p><div className="qr-demo" aria-label={translateUI("Decorative demo health card pattern")}>{translateUI("▦ ▥ ▦")}<br />{translateUI("▥ ▦ ▥")}<br />{translateUI("▦ ▥ ▦")}</div><small>{translateUI("DEMO · Not a scannable clinical ID")}</small></div><Button onClick={() => download(done.id + '.txt', JSON.stringify(done, null, 2))}><Download size={16} />{translateUI(" Download demo card")}</Button><Button secondary onClick={() => {
-        setDone(null);
-        setStep(0);
-      }}>{translateUI("Register another")}</Button><Link className="btn secondary" to={'/health-card?ref='+done.id}>{translateUI("Emergency Health Card")}</Link></Card> : <div className="form-layout"><Card><div className="steps">{translateUI(['Patient details', 'Medical history', 'Consent & review'].map((s, i) => <span className={step >= i ? 'current' : ''} key={s}><b>{translateUI(i + 1)}</b>{translateUI(s)}</span>))}</div><form onSubmit={submit}>{translateUI(step === 0 ? <><h2>{translateUI("Let’s start with the basics.")}</h2><div className="form-grid"><Field label={translateUI("Patient name")} required value={form.name} placeholder={translateUI("Demo Patient")} onChange={e => update('name', e.target.value)} /><Field label={translateUI("Age")} type="number" min="0" max="120" required value={form.age} onChange={e => update('age', e.target.value)} /><Field label={translateUI("Gender")}><select value={form.gender} onChange={e => update('gender', e.target.value)}>{translateUI(['Female', 'Male', 'Other', 'Prefer not to say'].map(x => <option key={x} value={x}>{translateUI(x)}</option>))}</select></Field><Field label={translateUI("Village")}><select value={form.village} onChange={e => update('village', e.target.value)}>{translateUI(villages.map(v => <option key={v.name} value={v.name}>{translateUI(v.name)}</option>))}</select></Field><Field label={translateUI("Mandal")} required value={form.mandal} onChange={e => update('mandal', e.target.value)} /><Field label={translateUI("District")} required value={form.district} onChange={e => update('district', e.target.value)} /><Field label={translateUI("Contact number (optional)")} type="tel" pattern="[0-9+ ()-]{6,16}" onChange={e => update('contact', e.target.value)} /><Field label={translateUI("Healthcare worker ID")} defaultValue="HW-DEMO-012" onChange={e => update('worker', e.target.value)} /></div></> : step === 1 ? <><h2>{translateUI("A little more context.")}</h2>{translateUI(['Previous screening history', 'Family medical history', 'Existing health conditions', 'Previous laboratory results', 'Current symptoms'].map(k => <Field key={k} label={translateUI(k)}><textarea value={form[k] || ''} onChange={e => update(k, e.target.value)} placeholder={translateUI("Synthetic demonstration notes only")} /></Field>))}</> : <><h2>{translateUI("Review and confirm.")}</h2><dl className="review-list">{translateUI(['name', 'age', 'gender', 'village', 'district'].map(k => <div key={k}><dt>{translateUI(k)}</dt><dd>{translateUI(form[k])}</dd></div>))}</dl><label className="checkbox"><input type="checkbox" required checked={form.consent} onChange={e => update('consent', e.target.checked)} />{translateUI(" I confirm these are synthetic details and acknowledge this demonstration consent step.")}</label></>)}<div className="form-actions">{translateUI(step > 0 && <Button type="button" secondary onClick={() => setStep(step - 1)}>{translateUI("Back")}</Button>)}<Button type="button" secondary onClick={draft}>{translateUI("Save demo draft")}</Button><Button disabled={busy}>{translateUI(busy ? 'Saving…' : step === 2 ? 'Complete registration' : 'Continue')}<ChevronRight size={16} /></Button></div></form></Card><aside><Card title={translateUI("Care starts with trust")} sub={translateUI("Simple, respectful registration")}><ShieldCheck className="large-teal" size={40} /><p>{translateUI("Ask for consent before collecting information in a real clinical setting.")}</p><p>{translateUI("Demo drafts stay on this device. Never enter real patient information.")}</p><Button secondary onClick={() => {
-            loadDraft().then(d => {
-              if (d) {
-                setForm(d);
-                notify('Demo draft restored');
-              } else notify('No saved demo draft');
-            }).catch(() => notify('Device storage is unavailable'));
-          }}>{translateUI("Restore saved draft")}</Button></Card></aside></div>)}</>;
 }
 function Screening() {
   const {
