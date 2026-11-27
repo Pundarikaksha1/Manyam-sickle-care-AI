@@ -7,3 +7,21 @@ Run `npm install`, then `npm run dev`. Use `npm run build` for a static producti
 The prototype includes synthetic records, in-memory registration, local demo drafts, symptom referral guidance, fixed simulated image-analysis outputs, report downloads, a simplified HbA/HbS inheritance calculator, a schematic village map, care timelines, camp planning and accessibility settings. Clinical services, authentication, prescriptions, emergency dispatch and real AI are not connected. Enter synthetic details only.
 
 Illustrations use lightweight CSS and SVG. The Leaflet map uses a schematic offline overlay; the optional Three.js / React Three Fiber cell lab has a lightweight 2D alternative. IndexedDB stores synthetic demo drafts. A service worker caches visited application assets. No GIS tiles, camera hardware integration, encrypted database or production clinical workflow is provided. English and Telugu are available for key introductory content and audio; the full workspace is English.
+
+## Role logins
+
+Open `/#/login` to choose a role. Each role has a separate login page, tailored dashboard and navigation. The demo password for all accounts is `CareDemo!2026`. Each login page has a **Fill demo details** button.
+
+| Role | Login page | Demo identity | Available tools |
+| --- | --- | --- | --- |
+| ASHA worker | `/#/login/asha` | `asha@manyam.demo` | Registration, screening, monitoring, village map and camps |
+| Doctor | `/#/login/doctor` | `doctor@manyam.demo` | Registration, screening, analysis, reports, monitoring and village map |
+| Laboratory technician | `/#/login/lab` | `lab@manyam.demo` | Analysis studio and laboratory reports |
+| Patient | `/#/login/patient` | `MS-2041` | Personal demo report and care overview |
+| Administrator | `/#/login/admin` | `admin@manyam.demo` | All demonstration modules and programme overview |
+
+All roles can access education, genetics, emergency information and their session settings. Education, genetics and emergency information are also accessible without signing in. Workspace URLs require a demo session, and unavailable pages show an access message. Sessions survive a reload in the same tab, expire after the selected duration and clear on sign-out. Patient views receive only the matching synthetic record.
+
+These are browser-only demonstration checks. Credentials and synthetic data are included in the frontend bundle, and session storage can be edited by the user. This is not a security boundary for real patient data. Production use requires server authentication and authorization on every data request. No passwords are saved in browser storage.
+
+Browser checks: `npx playwright test` (uses local Chrome, with Vite running on port 5173).
