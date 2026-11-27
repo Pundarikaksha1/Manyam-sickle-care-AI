@@ -48,7 +48,21 @@ These are browser-only demonstration checks. Credentials and synthetic data are 
 
 Browser checks use local Chrome. Run `npm run dev` on port 5173, then `npm run build` and `npm run preview` on port 4173 in separate terminals. Run `npx playwright test` for the existing workflows, new modules, Telugu/mobile layouts and production offline tests.
 
-## Community healthcare expansion
+## Blood report review
+
+Open `/#/blood-report`, use **Upload blood report** on Laboratory Reports, or open **Use a blood report** in registration's Medical history step. The Analysis Studio also links to this workflow. Signed-in roles can review reports; patient accounts only receive their own synthetic patient selection. Registration access remains exclusive to ASHA workers. In kiosk registration, general report downloads are disabled.
+
+Upload a consented synthetic PDF, JPG, PNG, WebP or TXT file (up to 10 MB; PDFs up to five pages). PDF.js 6.5 reads selectable PDF text locally; scanned pages and images use the existing bundled English Tesseract OCR. The reader extracts supported CBC and haemoglobin-fraction rows, not arbitrary document diagnoses. A demo PDF exercises the same reading pipeline. Files and raw text are kept only in temporary browser memory and are not uploaded to a server or saved in IndexedDB.
+
+Check/correct each result, unit and laboratory reference interval, remove conflicting duplicate results, and confirm both the values and patient match before generating. No reference limits are invented. Missing ranges remain unclassified, ambiguous comma-formatted numbers are not guessed, and invalid values or duplicate tests block generation. Editing inputs or selecting another patient clears the old generated draft. The patient's identity must be compared with the original document by the user; the app does not authenticate a laboratory or a patient from a report.
+
+The **Generate diagnosis review draft** action creates a **Clinical interpretation report**, prominently marked **DRAFT — NOT A CONFIRMED DIAGNOSIS**. It compares reviewed values only with the supplied lab ranges, provides limited possible-anemia/HbS review notes, and explains that CBC alone does not determine sickle-cell disease, genotype or carrier status. No medication or treatment is generated. A demo doctor session may add separately labelled clinician-supplied draft notes; no signature or clinical verification is claimed. Guidance links to NHLBI's [anemia diagnosis](https://www.nhlbi.nih.gov/health/anemia/diagnosis), [sickle-cell diagnosis](https://www.nhlbi.nih.gov/health/sickle-cell-disease/diagnosis) and [urgent symptoms](https://www.nhlbi.nih.gov/health/sickle-cell-disease/symptoms).
+
+Download PDF or text drafts in English or Telugu. PDFs render the local fonts into document sections so Telugu remains legible. The registration flow can copy an explicitly selected draft summary into Previous laboratory results notes; existing record saving and synthetic consent remain in place. The production service worker caches PDF.js's worker and the synthetic sample PDF for offline reading after shell installation. Browser checks cover text PDFs, scanned PDFs, image OCR, corrected/invalid/missing-range results, patient scoping, draft downloads, medical-history integration and Telugu/mobile layouts.
+
+PDF.js assets and Apache license notices are under `public/pdf/`; generated sample documents are under `public/reports/`. Source modules: `src/community/BloodReportReview.jsx`, `blood-report-data.js`, `blood-report-read.js` and `blood-report.css`.
+
+## Community healthcare modules
 
 The **Community Healthcare** sidebar group opens all five modules without changing earlier routes. A persistent accessibility control is also available on the landing page, login pages and workspace.
 

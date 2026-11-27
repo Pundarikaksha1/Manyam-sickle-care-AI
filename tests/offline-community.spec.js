@@ -34,6 +34,12 @@ test('production shell opens unvisited modules offline, plays local audio and pr
   expect(errors).toEqual([]);
 });
 
+test('blood-report PDF extraction and review generation work offline',async({page,context})=>{
+  test.setTimeout(90000);await page.addInitScript(()=>sessionStorage.setItem('manyam-demo-session',JSON.stringify({roleId:'doctor',expiresAt:Date.now()+3600000})));
+  await page.goto('/');await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}))});await context.setOffline(true);
+  await page.goto('/#/blood-report');await page.getByRole('checkbox',{name:'I have consent to read this synthetic blood report on this device.'}).check();await page.getByRole('button',{name:'Use demo blood report',exact:true}).click();await expect(page.locator('.blood-value-row')).toHaveCount(10,{timeout:20000});await page.getByRole('checkbox',{name:'I checked every extracted result, unit and range against the original report.'}).check();await page.getByRole('checkbox',{name:'I checked that this report belongs to the selected synthetic patient.'}).check();await page.getByRole('button',{name:'Generate diagnosis review draft'}).click();await expect(page.locator('.blood-report-result')).toContainText('DRAFT — NOT A CONFIRMED DIAGNOSIS');
+});
+
 test('Aadhaar image OCR and scanned drafts work without a network after shell installation',async({page,context})=>{
   test.setTimeout(90000);
   await page.addInitScript(()=>sessionStorage.setItem('manyam-demo-session',JSON.stringify({roleId:'asha',expiresAt:Date.now()+3600000})));

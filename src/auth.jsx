@@ -7,7 +7,7 @@ import './login-split.css';
 import LoginScene from './LoginScene';
 import Brand from './Brand';
 import { LanguageSelect } from './i18n';
-const common = ['/dashboard', '/awareness', '/genetics', '/emergency', '/settings', '/accessibility', '/lifemap', '/health-card', '/pain-map', '/health-kiosk'];
+const common = ['/blood-report', '/dashboard', '/awareness', '/genetics', '/emergency', '/settings', '/accessibility', '/lifemap', '/health-card', '/pain-map', '/health-kiosk'];
 export const roles = [{
   id: 'asha',
   name: 'ASHA worker',
