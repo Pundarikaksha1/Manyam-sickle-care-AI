@@ -3,6 +3,8 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Activity, Calendar, Check, ChevronRight, Droplets, Eye, EyeOff, Heart, HeartPulse, LockKeyhole, LogOut, Microscope, ShieldCheck, Stethoscope, Users } from 'lucide-react';
 import './auth.css';
+import './login-split.css';
+import LoginScene from './LoginScene';
 import { LanguageSelect } from './i18n';
 const common = ['/dashboard', '/awareness', '/genetics', '/emergency', '/settings'];
 export const roles = [{
@@ -209,9 +211,9 @@ export function RoleLogin() {
       replace: true
     });
   };
-  return <div className="role-login" style={{
+  return <div className="role-login" data-role={role.id} style={{
     '--role-accent': role.color
-  }}><aside className="login-story"><LoginBrand /><div><span className="login-role-badge"><role.icon size={17} />{translateUI(role.short)}</span><h1>{translateUI(role.title)}</h1><p>{translateUI(role.description)}</p><div className="login-orbit"><div /><HeartPulse size={72} /><span /><span /></div><ul>{translateUI(role.actions.map(([name]) => <li key={name}><Check size={17} />{translateUI(name)}</li>))}</ul></div><small>{translateUI("Early Screening. Timely Care. Healthier Tribal Communities.")}</small></aside><main className="login-form-side"><div className="login-language-row"><LanguageSelect /><Link className="back-to-roles" to="/login">{translateUI("Choose a different role")}</Link></div><div className="login-form-content"><span className="role-choice-icon"><role.icon size={28} /></span><span className="eyebrow teal">{translateUI("MANYAM SICKLECARE AI")}</span><h2>{translateUI(role.name)}{translateUI(" login")}</h2><p>{translateUI("Welcome to your ")}{translateUI(role.short.toLowerCase())}{translateUI(".")}</p><form onSubmit={submit}><label className="field"><span>{translateUI(role.label)}</span><input name="identity" autoComplete="username" type={role.id === 'patient' ? 'text' : 'email'} placeholder={translateUI(role.identity)} value={identity} required onChange={e => {
+  }}><aside className="login-story"><LoginBrand /><div className="login-story-content"><span className="login-role-badge"><role.icon size={17} />{translateUI(role.short)}</span><h1>{translateUI(role.title)}</h1><p>{translateUI(role.description)}</p><LoginScene role={role}/><ul>{translateUI(role.actions.map(([name]) => <li key={name}><Check size={17} />{translateUI(name)}</li>))}</ul></div><small>{translateUI("Early Screening. Timely Care. Healthier Tribal Communities.")}</small></aside><main className="login-form-side"><div className="login-language-row"><LanguageSelect /><Link className="back-to-roles" to="/login">{translateUI("Choose a different role")}</Link></div><nav className="login-role-switcher" aria-label={translateUI('Choose a different role')}>{roles.map(option=><Link key={option.id} to={'/login/'+option.id} state={location.state} className={role.id===option.id?'active':''} aria-current={role.id===option.id?'page':undefined} aria-label={translateUI(option.name)+' '+translateUI('login')} title={translateUI(option.name)} style={{'--role-accent':option.color}}><option.icon size={18}/></Link>)}</nav><div className="login-form-content"><span className="role-choice-icon"><role.icon size={28} /></span><span className="eyebrow teal">{translateUI("MANYAM SICKLECARE AI")}</span><h2>{translateUI(role.name)}{translateUI(" login")}</h2><p>{translateUI("Welcome to your ")}{translateUI(role.short.toLowerCase())}{translateUI(".")}</p><form onSubmit={submit}><label className="field"><span>{translateUI(role.label)}</span><input name="identity" autoComplete="username" type={role.id === 'patient' ? 'text' : 'email'} placeholder={translateUI(role.identity)} value={identity} required onChange={e => {
               setIdentity(e.target.value);
               setError('');
             }} /></label><label className="field"><span>{translateUI("Demo password")}</span><div className="password-field"><input name="password" autoComplete="current-password" type={visible ? 'text' : 'password'} value={password} required onChange={e => {
