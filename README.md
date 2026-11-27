@@ -27,13 +27,3 @@ All roles can access education, genetics, emergency information and their sessio
 These are browser-only demonstration checks. Credentials and synthetic data are included in the frontend bundle, and session storage can be edited by the user. This is not a security boundary for real patient data. Production use requires server authentication and authorization on every data request. No passwords are saved in browser storage.
 
 Browser checks: `npx playwright test` (uses local Chrome, with Vite running on port 5173).
-
-## Landing page design and assets
-
-The landing page follows the supplied bright healthcare reference: photographic hero, quick service links, five service cards, an illustrative programme statistics strip, mission and emergency panels, educational guide dialogs and a responsive footer. Both languages and the existing role workflows are connected.
-
-`public/images/clinical-hero.webp` was created with the built-in image generation tool and encoded as WebP for lower bandwidth. It depicts fictional staff, not an actual Manyam programme team. Final generation prompt:
-
-> Create one photorealistic healthcare website hero photograph, horizontal wide landscape composition. A South Indian female medical laboratory scientist in her early 30s wearing a white lab coat, clear protective glasses and blue nitrile gloves, standing on the RIGHT half of frame, focused on using a pipette with a rack of small blood specimen test tubes at a modern pristine laboratory bench. A second scientist softly out of focus in the far background. Cool bright daylight, clean white and pale blue laboratory with large glass windows, refined natural editorial photography, realistic hands and equipment, premium trustworthy healthcare feeling. The LEFT third is an uncluttered softly defocused pale ice-blue laboratory background, plenty of room for website text, no people on left. No typography, no brand logos, no watermarks, no graphic overlays. The subject is illustrative fictional stock style, not a real programme staff member.
-
-Supporting illustrative photographs are served locally: `consultation.jpg` from https://images.unsplash.com/photo-1576091160399-112ba8d25d1d and `care.jpg` from https://images.unsplash.com/photo-1576671081837-49000212a370. No staff endorsements or programme participation are implied by these photos.
